@@ -1,22 +1,22 @@
 /**
- * Private offers travel inside a link (Z2): chain id + the whole offer + the seller's signature + the terms text. No
+ * Private offers travel inside a link: chain id + the whole offer + the seller's signature + the terms text. No
  * Zenland server stores them.
  *
  * Invariant: a link carries nothing the buyer has to trust. Every offer field is covered by the seller's signature
  * (or by the seller's on-chain approval), so a link edited in transit no longer verifies (`checkOfferAuthorisation`);
- * the chain id is also inside the signed digest. The terms text is covered through `offer.termsHash` (spec D16):
- * check it with `offerTermsMatch` (terms.ts). A decoded link must pass both checks before it is shown as valid.
+ * the chain id is also inside the signed digest. The terms text is covered through `offer.termsHash`: check it with
+ * `offerTermsMatch` (terms.ts). A decoded link must pass both checks before it is shown as valid.
  *
  * Invariant: one offer has one link. Decoding re-encodes the result and refuses anything that isn't byte-for-byte
  * what `encodeOfferLink` makes (no trailing bytes, no padded numbers, no other compression of the same bytes).
  *
  * Formats (the first byte after base64url tells them apart):
- * - 3 (made today, Z20 b): `0x03 ‖ deflate-raw(packed)`, where packed is the fields one after another: numbers as
+ * - 3 (made today): `0x03 ‖ deflate-raw(packed)`, where packed is the fields one after another: numbers as
  *   minimal LEB128 varints, addresses 20 bytes, hashes 32 bytes, strings and the signature as varint length + bytes.
  *   A NYKNYC seller's 6492 signature is mostly ABI zero padding, so this is ~3× shorter than format 2.
  *   Compression is fflate's (pinned), the same bytes in every browser and in Node, which keeps one offer = one link.
- * - 2 (links made before 2026-12-19, still opened): `abi.encode(2, chainId, Offer, signature, terms)`; it starts with
- *   a 0x00 byte (the uint256 2).
+ * - 2 (older links, still opened): `abi.encode(2, chainId, Offer, signature, terms)`; it starts with a 0x00 byte (the
+ *   uint256 2).
  */
 
 import { deflateSync, inflateSync } from "fflate";
@@ -66,7 +66,7 @@ const LINK_PARAMS = [
 export interface OfferLinkPayload {
   chainId: number;
   offer: Offer;
-  /** "0x" when the seller approved the offer on-chain instead of signing (spec §3.2) */
+  /** "0x" when the seller approved the offer on-chain instead of signing */
   signature: Hex;
   /** The agreement's markdown text; `offer.termsHash` commits to it (terms.ts). "" = title and numbers only. */
   terms: string;
@@ -272,7 +272,7 @@ function decodeAbiLink(bytes: Hex): OfferLinkPayload {
   return { chainId: Number(chainId), offer, signature, terms };
 }
 
-/** Format 2 as links were made before 2026-12-19; kept only so tests can check old links still open. */
+/** Format 2, as older links were made; kept only so tests can check old links still open. */
 export function encodeOfferLinkV2({ chainId, offer, signature, terms }: OfferLinkPayload): string {
   const encoded = encodeAbiParameters(LINK_PARAMS, [LINK_FORMAT_ABI, BigInt(chainId), offer, signature, terms]);
   return toBase64Url(hexToBytes(encoded));

@@ -1,7 +1,7 @@
 /**
- * Reads of PartnerCodes on Base (core/docs/partners-spec.md §2, §9): the landing's live "free / taken" check, a
- * code's owner and payout address, an owner's code, and a code's payout history (every `PayoutSet`, which the
- * own-deal rule needs: spec §4.2).
+ * Reads of PartnerCodes on Base: the live "free / taken" check, a code's owner and payout address, an owner's code,
+ * and a code's payout history (every `PayoutSet`: a deal in which any of these addresses is buyer or seller is the
+ * partner's own and earns nothing).
  */
 
 import { keccak256, toHex, type Address, type Client } from "viem";
@@ -17,9 +17,9 @@ const STATUS: readonly PartnerCodeStatus[] = ["free", "taken", "reserved", "inva
 export interface PartnerCodeInfo {
   code: string;
   owner: Address;
-  /** Where claims go on every chain (spec §1.2). */
+  /** Where claims go on every chain. */
   payout: Address;
-  /** Block time of the registration on Base: a deal counts only if created strictly later (spec §4.2). */
+  /** Block time of the registration on Base: a deal counts only if created strictly later. */
   registeredAt: bigint;
 }
 

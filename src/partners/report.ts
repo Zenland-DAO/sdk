@@ -1,12 +1,11 @@
 /**
- * The monthly report's numbers the partner page shows (core/docs/partners-spec.md §5.6, §9): what a code still has
- * pending below the minimum, per chain and token. Written by core's `deploy/partners/cycle.ts run` as `report.json`,
- * published next to the tree files, so its URL is the tree URL of the latest `RootSet` with `report.json` as the file
- * name (no backend, Z2).
+ * The monthly report's numbers the partner page shows: what a code still has pending below the minimum, per chain and
+ * token. The DAO's monthly payout script writes it as `report.json` and publishes it next to the tree files, so its
+ * URL is the tree URL of the latest `RootSet` with `report.json` as the file name, and no backend is needed.
  *
- * Only the fields read here are typed; core's `deploy/partners/cycle-count.ts` `Report` is the full format. A report
- * is not checked against the chain (it carries no root zen.land could compare for pending amounts): it is shown as
- * "pending, per the <cycle> report", never as money that can be claimed. Claims come from the tree (payouts.ts).
+ * Only the fields read here are typed; the file holds more. A report is not checked against the chain (it carries no
+ * root zen.land could compare for pending amounts): it is shown as "pending, per the <cycle> report", never as money
+ * that can be claimed. Claims come from the tree (payouts.ts).
  */
 
 import { getAddress, type Address } from "viem";

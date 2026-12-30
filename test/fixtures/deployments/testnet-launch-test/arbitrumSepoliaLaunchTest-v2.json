@@ -1,5 +1,5 @@
 {
-  "chain": "arbitrumSepoliaF3",
+  "chain": "arbitrumSepoliaLaunchTest",
   "chainId": 421614,
   "deployer": "0x6849E71a31698bdAD51EEC92C828A402D4A844D7",
   "factory": "0xe24Db82405EB5655BE9762324cCF276ac283444D",

@@ -3,9 +3,9 @@
  * behind an ERC1967 proxy (`initialize(registry, feeManager, owner)`, escrow v1 registered as version 1 and default),
  * and Multicall3 at its canonical address (the sync engine reads v1 escrows' immutables through it).
  *
- * `upgradeToV2` then does what the testnet stacks' v1 copies get (spec D23; Z19 never upgrades the live Ethereum
- * factory): `upgradeToAndCall(factoryV2Impl, 0x)` on the same proxy (v1 slots kept), then
- * `registerImplementation(2, escrowV2)`. v1 escrows keep their implementation; the v1 path is gone after it.
+ * `upgradeToV2` then does what the factory on Sepolia got (the live v1 factory on Ethereum is never upgraded):
+ * `upgradeToAndCall(factoryV2Impl, 0x)` on the same proxy (v1 slots kept), then `registerImplementation(2, escrowV2)`.
+ * v1 escrows keep their implementation; the v1 path is gone after it.
  */
 import { encodeFunctionData, type Address } from "viem";
 import {
@@ -53,7 +53,7 @@ export async function deployV1Stack(rpcUrl: string): Promise<V1Stack> {
   return { ...kit, usdc, daoToken, feeManager, registryV1, escrowV1, factory };
 }
 
-/** The upgrade of a v1-storage proxy to the fresh-only factory, as the factory's owner (D23, deploy/v2 "upgrade"). */
+/** The upgrade of a v1-storage proxy to the v2 factory, as the factory's owner. */
 export async function upgradeToV2(s: V1Stack): Promise<V2Upgrade> {
   const sigDeployer = await s.deploy("Erc6492Deployer");
   const escrowV2 = await s.deploy("EscrowImplementationV2");

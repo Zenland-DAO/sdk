@@ -1,9 +1,9 @@
 /**
- * v1 history, then the upgrade, then v2 on the same factory (step 3 part 3; D23 since F1u): every v1 flow and
- * registry event runs against core's v1 contracts on anvil, the factory proxy takes the fresh-only code as the testnet
- * v1 copies do (`upgradeToAndCall(v2Impl, 0x)` + `registerImplementation(2, escrowV2)`), v1 escrows are finished
- * afterwards through the old registry, the v1 path is refused, and v2 offers/orders run on the same address. `createChainSync` then reads the chain like zen.land does and every
- * row is compared with the contracts' own getters and balances.
+ * v1 history, then the upgrade, then v2 on the same factory: every v1 flow and registry event runs against core's v1
+ * contracts on anvil, the factory proxy is upgraded to the v2 code (which can't make v1 escrows) as Sepolia's was
+ * (`upgradeToAndCall(v2Impl, 0x)` + `registerImplementation(2, escrowV2)`), v1 escrows are finished afterwards through
+ * the old registry, the v1 path is refused, and v2 offers/orders run on the same address. `createChainSync` then reads
+ * the chain like zen.land does and every row is compared with the contracts' own getters and balances.
  *
  * Public RPCs refuse full-history eth_getLogs, so this stands in for "replay recorded mainnet v1 logs".
  */
@@ -49,7 +49,7 @@ async function warp(seconds: bigint) {
   await s.testClient.mine({ blocks: 1 });
 }
 
-/** A v1 `createEscrow` (before the upgrade only: D23 removed the v1 path) → its address */
+/** A v1 `createEscrow` (before the upgrade only: the v2 factory can't make one) → its address */
 async function createV1(agent: Address = s.accounts.agent.address, amount = usd("100")): Promise<Address> {
   const userSalt = randomSalt();
   const quote = (await s.publicClient.readContract({
@@ -141,14 +141,14 @@ beforeAll(async () => {
   await s.testClient.mine({ blocks: 4 });
   beforeUpgrade = structuredClone(await incremental.sync());
 
-  // The upgrade (D23), then v1 escrows finish through the old registry.
+  // The upgrade, then v1 escrows finish through the old registry.
   up = await upgradeToV2(s);
   await escrowCall("agent", v1.carried, "agentResolve", [2500n, 7500n]);
   await warp(8n * DAY);
   await escrowCall("buyer", v1.expired, "cancelExpired");
   await escrowCall("seller", v1.timedOut, "claimAgentTimeout");
   await escrowCall("seller", v1.timedOut, "sellerRefund");
-  // D23: the fresh-only factory has no v1 path (checked below), even with a well-formed v1 call.
+  // The v2 factory has no v1 path (checked below), even with a well-formed v1 call.
   createAfterUpgrade = s.send("buyer", s.factory, s.abi("EscrowFactory"), "createEscrow", [
     {
       userSalt: randomSalt(),
@@ -242,7 +242,7 @@ const read = (address: Address, abi: Abi, functionName: string, args: unknown[] 
   s.publicClient.readContract({ address, abi, functionName, args } as never);
 const balance = (who: Address): Promise<bigint> => read(s.usdc, s.abi("MockERC20"), "balanceOf", [who]);
 
-describe("v1 replay, upgrade to the fresh-only factory, v2 on the same factory", () => {
+describe("v1 replay, upgrade to the v2 factory, v2 on the same factory", () => {
   it("every v1 row = the v1 escrow's getters (state, parties, agent, immutables read by multicall)", async () => {
     const state = await fullSync();
     const abi = s.abi("EscrowImplementation");
@@ -275,7 +275,7 @@ describe("v1 replay, upgrade to the fresh-only factory, v2 on the same factory",
     });
   });
 
-  it("the upgraded factory refuses the v1 path (D23): no v1 escrow after the upgrade", async () => {
+  it("the upgraded factory refuses the v1 path: no v1 escrow after the upgrade", async () => {
     await expect(createAfterUpgrade).rejects.toThrow();
     for (const fn of ["defaultVersion", "agentRegistry"]) {
       await expect(read(s.factory, s.abi("EscrowFactory"), fn), fn).rejects.toThrow();

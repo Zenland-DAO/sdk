@@ -1,8 +1,8 @@
 /**
- * Which partner code, if any, a deal's creation transaction carries (core/docs/partners-spec.md §3.2). The monthly
- * script (P5) and zen.land's partner page both use this; money follows its answer, so every rule is tested
- * (test/partners/decode.test.ts, decode4337.test.ts). The monthly script pays from a copy in core
- * (`deploy/partners/decode.ts`, `suffix.ts`) that runs the same cases: change both together.
+ * Which partner code, if any, a deal's creation transaction carries. The DAO's monthly payout script and zen.land's
+ * partner page both use these rules; money follows the answer, so every rule is tested (test/partners/decode.test.ts,
+ * decode4337.test.ts). The payout script has its own copy of this file and suffix.ts, checked against the same cases:
+ * change both together.
  *
  * 1. Candidates: every offset where a paying selector starts and the bytes after it decode as that function's
  *    arguments (acceptOffer, acceptOfferWithPermit, createOrder, createOrderWithPermit). A matching call nested inside
@@ -73,7 +73,7 @@ export type PartnerCodeResult =
   /** The paying call was found and tied to the buyer; it carries no code of ours. */
   | { kind: "none"; via: PartnerVia }
   /**
-   * The paying call couldn't be tied to the buyer (spec §3.2 step 3): a relayer or router, a failed op, or two
+   * The paying call couldn't be tied to the buyer (rule 3 above): a relayer or router, a failed op, or two
    * different answers for one deal. `registryBytes` = whether our registry's bytes appear in the transaction at
    * all, so the monthly report can list only the deals that may have carried one of our codes.
    */
@@ -82,7 +82,7 @@ export type PartnerCodeResult =
 const PAYING = ["acceptOffer", "acceptOfferWithPermit", "createOrder", "createOrderWithPermit"] as const;
 type PayingName = (typeof PAYING)[number];
 
-/** The four paying selectors, from the factory ABI (the tests check them against the frozen selectors.json). */
+/** The four paying selectors, from the factory ABI (the tests check them against the contract spec's frozen values). */
 export const PARTNER_PAYING_SELECTORS = Object.fromEntries(
   PAYING.map((name) => {
     const item = escrowFactoryV2Abi.find((x) => x.type === "function" && x.name === name);
@@ -120,7 +120,7 @@ function candidates(data: Uint8Array, deal: PartnerDealRef, registry: PartnerReg
 }
 
 /**
- * Wallet entry points whose `bytes` argument is exactly what the wallet runs (spec §3.2 step 3c): Safe
+ * Wallet entry points whose `bytes` argument is exactly what the wallet runs (rule 3 (c) above): Safe
  * `execTransaction` (its `data`, a call or a MultiSend batch), `execute(target, value, data)` (SimpleAccount, Kernel
  * v2, Coinbase Smart Wallet and many others) and `execute(target, data)`. Not `execute(bytes32, bytes)`: ERC-7821
  * accounts share that selector with ERC-7579 and let anyone relay an `abi.encode(calls, opData)` whose layout the

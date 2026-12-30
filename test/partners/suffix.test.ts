@@ -1,4 +1,4 @@
-/** The suffix bytes (core/docs/partners-spec.md §3.1) and the code format (§1.1). */
+/** The partner suffix's bytes and the code format (src/partners/suffix.ts). */
 import { describe, expect, it } from "vitest";
 import { Attribution } from "ox/erc8021";
 import { hexToBytes, size, type Hex } from "viem";

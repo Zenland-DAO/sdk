@@ -1,6 +1,6 @@
 /**
- * What the open market lists and which published signature it keeps (src/v2/market.ts, src/rpc/store.ts;
- * core/docs/v2-spec.md §3.6, D17). Pure state replay, no chain.
+ * What the open market lists and which published signature it keeps (src/v2/market.ts, src/rpc/store.ts). Pure state
+ * replay, no chain.
  */
 import { describe, expect, it } from "vitest";
 import { padHex, zeroAddress, type Address, type Hex } from "viem";
@@ -88,7 +88,7 @@ function accept(state: ChainState, offerHash: Hex, o: OfferData, escrow: string)
   );
 }
 
-describe("published signatures (§3.6, D17, audit AU9-N5)", () => {
+describe("published signatures", () => {
   const sigs = (state: ChainState) => state.offers.get(hash(1))!.signatures;
 
   it("keeps the shortest first, so a stranger's longer copy published first doesn't make every Pay dearer", () => {
@@ -115,7 +115,7 @@ describe("published signatures (§3.6, D17, audit AU9-N5)", () => {
     expect(MAX_OFFER_SIGNATURES).toBe(3);
   });
 
-  it("AU9-N5: a stranger's 64-byte form doesn't push out the seller's 65-byte signature", () => {
+  it("a stranger's 64-byte form doesn't push out the seller's 65-byte signature", () => {
     // An EIP-7702 seller whose delegate takes the compact form through ERC-1271: if the seller later changes
     // delegate, only the 65-byte signature still pays, so it must still be there.
     const state = createChainState(8453);
@@ -131,7 +131,7 @@ describe("published signatures (§3.6, D17, audit AU9-N5)", () => {
     expect(sigs(state)).toEqual([bytes(65, "cd")]);
   });
 
-  it("never stores a signature above the cap (factories before D17 emitted any length)", () => {
+  it("never stores a signature above the cap (an older factory emitted any length)", () => {
     const state = createChainState(8453);
     publish(state, hash(1), offer(), bytes(MAX_SIGNATURE_BYTES + 1));
     expect(sigs(state)).toEqual([]);
@@ -150,8 +150,8 @@ describe("published signatures (§3.6, D17, audit AU9-N5)", () => {
   });
 });
 
-describe("listings nobody can take are not listed (§3.6, D17)", () => {
-  it("another offer with the same seller and salt was paid: same escrow (D4), so this one is taken too", () => {
+describe("listings nobody can take are not listed", () => {
+  it("another offer with the same seller and salt was paid: same escrow, so this one is taken too", () => {
     const state = createChainState(8453);
     const cheap = offer({ amount: 1_000_000_000n });
     const dear = offer({ amount: 2_000_000_000n });
@@ -162,7 +162,7 @@ describe("listings nobody can take are not listed (§3.6, D17)", () => {
     expect(listMarketOffers(state, NOW)).toEqual([]);
   });
 
-  it("D22: a private offer saved on-chain is never listed, not even to its own buyer", () => {
+  it("a private offer saved on-chain is never listed, not even to its own buyer", () => {
     const state = createChainState(1);
     const priv = offer({ openMarket: false, buyer: BUYER });
     publish(state, hash(1), priv, bytes(65));
@@ -201,7 +201,7 @@ describe("listings nobody can take are not listed (§3.6, D17)", () => {
   });
 });
 
-describe("the helper is never a party in the SDK's term checks (D17)", () => {
+describe("the helper is never a party in the SDK's term checks", () => {
   const base: Offer = { ...(offer() as unknown as Offer), seller: SELLER as Address };
 
   it("offers: as seller, agent or taker", () => {
@@ -232,7 +232,7 @@ describe("the helper is never a party in the SDK's term checks (D17)", () => {
   });
 });
 
-describe("publishedOffersAt (short links /d/<escrow>, Z20 b)", () => {
+describe("publishedOffersAt (short links /d/<escrow>)", () => {
   const IMPL = "0x00000000000000000000000000000000000000e2";
   const escrowOf = (o: OfferData) => predictOfferEscrow(o as unknown as Offer, FACTORY, IMPL);
 
@@ -247,7 +247,7 @@ describe("publishedOffersAt (short links /d/<escrow>, Z20 b)", () => {
     const found = publishedOffersAt(state, FACTORY, escrowOf(priv).toUpperCase().replace("0X", "0x"));
     expect(found.map((r) => r.id)).toEqual([hash(2)]);
     expect(found[0].signature).toBe(bytes(65, "cd"));
-    // Same seller and salt, other terms = same escrow (D4): both come back, the earlier one first.
+    // Same seller and salt, other terms = same escrow: both come back, the earlier one first.
     publish(state, hash(3), { ...listed, amount: 5n }, bytes(65, "ef"));
     expect(publishedOffersAt(state, FACTORY, escrowOf(listed)).map((r) => r.id)).toEqual([hash(1), hash(3)]);
   });

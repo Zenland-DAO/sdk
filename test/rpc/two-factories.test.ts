@@ -1,9 +1,9 @@
 /**
- * Ethereum under Z19 (v2-plan F4): two factories on one chain. The v1 proxy is never upgraded and keeps the deals
- * made before v2; a fresh v2 proxy (another address, deployed later) makes the new ones. On one anvil chain: core's
- * v1 stack with v1 deals, then the fresh v2 stack with an offer, a listed offer with its text and an order, then a v1
- * deal finishing after the v2 deploy. `createChainSync` with `escrowFactoryV1` must show both sets of deals as a
- * v1-only and a v2-only read do, and:
+ * Ethereum has two factories on one chain. The v1 proxy is never upgraded and keeps the deals made before v2; a fresh
+ * v2 proxy (another address, deployed later) makes the new ones. On one anvil chain: core's v1 stack with v1 deals,
+ * then the new v2 contracts with an offer, a listed offer with its text and an order, then a v1 deal finishing after
+ * the v2 deploy. `createChainSync` with `escrowFactoryV1` must show both sets of deals as a v1-only and a v2-only read
+ * do, and:
  * - a version 2 registered on the v1 factory (its old DAO still owns it) never becomes the escrow v2 implementation
  *   that listing texts are checked against;
  * - a snapshot remembers the v1 factory: a sync configured without it (or with another) never adopts it.
@@ -176,7 +176,7 @@ afterAll(async () => {
   await anvil?.stop();
 });
 
-describe("Ethereum with a v1 and a fresh v2 factory (Z19)", () => {
+describe("Ethereum with a v1 and a fresh v2 factory", () => {
   it("shows every v1 deal exactly as a v1-only read does, finished after the v2 deploy too", () => {
     for (const [name, address] of Object.entries(v1Deals)) {
       const row = both.escrows.get(address.toLowerCase());

@@ -1,8 +1,7 @@
 /**
- * The monthly partner cycle (core/docs/partners-spec.md §5.1). Cycle "2027-04" has its cut-off at
- * 2027-04-01T00:00:00Z and counts the fees paid in (previous cut-off − 30 days, cut-off − 30 days]. So a fee counts in
- * the first cycle whose cut-off is at least 30 days after it was paid (the 30-day hold). On-chain the cycle is the
- * number 202704. Times are unix seconds (block times).
+ * The monthly partner cycle. Cycle "2027-04" has its cut-off at 2027-04-01T00:00:00Z and counts the fees paid in
+ * (previous cut-off − 30 days, cut-off − 30 days]. So a fee counts in the first cycle whose cut-off is at least 30 days
+ * after it was paid (the 30-day hold). On-chain the cycle is the number 202704. Times are unix seconds (block times).
  */
 
 export const PARTNER_HOLD_SECONDS = 30n * 86_400n;

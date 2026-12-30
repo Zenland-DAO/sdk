@@ -1,13 +1,13 @@
 /**
- * Locked terms (v2-plan S3a/S3b): a private offer's terms text saved on-chain encrypted, so its short link
- * `/d/<escrow>#<key>` stays short (105 characters for any seller) and the terms stay private. The key is only in the
- * link's `#` part, which browsers never send to a server.
+ * Locked terms: a private offer's terms text saved on-chain encrypted, so its short link `/d/<escrow>#<key>` stays
+ * short (105 characters for any seller) and the terms stay private. The key is only in the link's `#` part, which
+ * browsers never send to a server.
  *
  * Format (frozen: test/fixtures/locked-terms-vectors.json; a change needs a new prefix, old texts must still open):
  *   text = "zl1." + base64url( iv[12] ‖ AES-256-GCM( deflate-raw(utf8(normalizeTerms(terms))) ) incl. its 16-byte tag )
  *   AAD  = utf8("zenland.terms.1") ‖ chainId (32 bytes, big-endian) ‖ factory (20 bytes) ‖ offerHash (32 bytes)
  *   key  = 32 random bytes, base64url without padding (43 characters)
- * A buyer's private order (v2-plan S3c, core spec D24) uses the same text and key, sent with `createOrder`; only the
+ * A buyer's private order uses the same text and key, sent with `createOrder`; only the
  * AAD differs (frozen: test/fixtures/locked-order-terms-vectors.json):
  *   AAD  = utf8("zenland.order.1") ‖ chainId (32 bytes, big-endian) ‖ factory (20 bytes) ‖ escrow (20 bytes)
  *
@@ -193,8 +193,8 @@ export async function unlockTerms(args: LockedTermsPlace & { text: string; key: 
 
 /**
  * What a private offer's short link shows as its terms:
- * - `ok`: a text that rebuilds the signed `termsHash`: a plain one the chain carried (T7's public short link) or a
- *   locked one the key opened (`locked` says which);
+ * - `ok`: a text that rebuilds the signed `termsHash`: a plain one the chain carried (saved unlocked, so its short link
+ *   needs no key) or a locked one the key opened (`locked` says which);
  * - `no-key`: the chain has locked texts for it but the link has no key (or a malformed one): the link was cut;
  * - `wrong-key`: the key opens none of them;
  * - `not-signed`: the key opens a text, but not one the seller signed (never shown as the terms);
@@ -234,11 +234,12 @@ export async function offerPrivateText(args: {
 }
 
 /**
- * What a private order's short link (`/d/<escrow>#<key>`) shows as its terms (v2-plan S3c, core spec D24): the same
- * answers as `offerPrivateText`, from the one text `createOrder` carried (the store's `EscrowRow.orderTerms`).
+ * What a private order's short link (`/d/<escrow>#<key>`) shows as its terms: the same answers as `offerPrivateText`,
+ * from the one text `createOrder` carried (the store's `EscrowRow.orderTerms`).
  * - `ok`: a plain text that rebuilds the order's `termsHash`, or the locked one the key opened and that rebuilds it;
  * - `no-key` / `wrong-key` / `not-signed`: as for offers (`not-signed` = it opens, but isn't what `termsHash` commits to);
- * - `none`: the order carried no text anyone could check (an order from before D24, or a long-link order).
+ * - `none`: the order carried no text anyone could check (an order from an older factory that emitted none, or one
+ *   shared by its long link).
  */
 export async function orderPrivateText(args: {
   chainId: number;

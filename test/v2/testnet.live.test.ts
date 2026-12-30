@@ -1,6 +1,6 @@
 /**
- * Real transactions on a testnet against the stack core's `deploy/v2/testnet.ts` deployed (v2-plan step 8): the SDK's
- * helpers and `client.v2` against live contracts, EOA wallets only. Skipped unless all three are set:
+ * Real transactions on a testnet against the stack core's `deploy/v2/testnet.ts` deployed: the SDK's helpers and
+ * `client.v2` against live contracts, EOA wallets only. Skipped unless all three are set:
  *
  *   ZENLAND_TESTNET_STACK=<core>/deploy/deployments/sepolia-v2.json   (addresses, written by testnet.ts)
  *   TESTNET_KEY_FILE=<test key json>                                  (funds the accounts below; owns the stack)
@@ -175,7 +175,7 @@ async function pay(offer: Offer, sig: Hex): Promise<{ escrow: Address; charged: 
   return { escrow: quote.escrow, charged };
 }
 
-describe.skipIf(!live)("v2 on a live testnet (step 8)", () => {
+describe.skipIf(!live)("v2 on a live testnet", () => {
   beforeAll(async () => {
     stack = JSON.parse(readFileSync(STACK!, "utf8"));
     if (MAINNETS.has(stack.chainId) || !RPC[stack.chainId]) throw new Error(`chain ${stack.chainId} is not a known testnet`);
@@ -204,7 +204,7 @@ describe.skipIf(!live)("v2 on a live testnet (step 8)", () => {
       await send("agent", stack.testDaoToken, MINT_ABI, "mint", [agent, wad("100")]);
       await send("agent", stack.testUsdc, erc20Abi, "approve", [stack.agentRegistryV2, usd("50")]);
       await send("agent", stack.testDaoToken, erc20Abi, "approve", [stack.agentRegistryV2, wad("100")]);
-      await send("agent", stack.agentRegistryV2, agentRegistryV2Abi as Abi, "registerAgent", [stack.testUsdc, usd("50"), wad("100"), 100n, 500n, "Sepolia test agent (Zenland v2 step 8)", "@zenland-test"]);
+      await send("agent", stack.agentRegistryV2, agentRegistryV2Abi as Abi, "registerAgent", [stack.testUsdc, usd("50"), wad("100"), 100n, 500n, "Sepolia test agent (Zenland v2)", "@zenland-test"]);
     }
 
     // Buyer: test USDC and one approval for the factory.

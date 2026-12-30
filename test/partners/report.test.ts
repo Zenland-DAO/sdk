@@ -1,8 +1,7 @@
 /**
- * The monthly report's pending amounts for the partner page (core/docs/partners-spec.md §5.6, §9). The fixture is a
- * real report.json written by core's monthly script in its local two-chain test (core
- * test/typescript/partners/PartnerCycle.test.ts with PARTNERS_REPORT_FIXTURE set): cycle 2027-04, where alice has
- * amounts below the minimum on two chains, bob-tg was released, and carol is dropped with her pending kept.
+ * The monthly report's pending amounts for the partner page. The fixture is a real report.json written by the DAO's
+ * monthly payout script on two local test chains: cycle 2027-04, where alice has amounts below the minimum on two
+ * chains, bob-tg was released, and carol is dropped with her pending kept.
  */
 import { describe, expect, it } from "vitest";
 import report from "../fixtures/partners-report.json";

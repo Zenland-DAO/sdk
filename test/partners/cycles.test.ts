@@ -1,4 +1,4 @@
-/** The monthly cycle and its 30-day hold (core/docs/partners-spec.md §5.1). */
+/** The monthly cycle and its 30-day hold. */
 import { describe, expect, it } from "vitest";
 import { nextPartnerCycle, partnerCycle, partnerCycleOfFee, PARTNER_HOLD_SECONDS } from "../../src/partners/cycles";
 

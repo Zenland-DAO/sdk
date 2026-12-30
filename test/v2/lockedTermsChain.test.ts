@@ -1,13 +1,13 @@
 /**
- * Locked terms on-chain (v2-plan S3b), on anvil with core's real v2 contracts and the SDK's real sync:
+ * Locked terms on-chain, on anvil with core's real v2 contracts and the SDK's real sync:
  * - a private offer published with a locked text: the store keeps it (unchecked: only the seller can publish a
- *   private offer, A-28), at most MAX_LOCKED_TEXTS, and `offerPrivateText` opens it with the link's key and checks it
+ *   private offer), at most MAX_LOCKED_TEXTS, and `offerPrivateText` opens it with the link's key and checks it
  *   against the signed termsHash;
  * - missing key, wrong key, a text that opens but isn't the signed one: each says so, never shows terms;
  * - a listed offer never keeps a locked text; a stranger can't publish one for a private offer;
  * - the texts survive a snapshot round trip, and `offersAt` (what `/d/<escrow>` reads) carries them.
- * - a buyer's private order (v2-plan S3c, core spec D24) carries its locked text in `createOrder`: the store keeps it in
- *   the order's row, `orderPrivateText` opens and checks it like an offer's, the market never lists the order.
+ * - a buyer's private order carries its locked text in `createOrder`: the store keeps it in the order's row,
+ *   `orderPrivateText` opens and checks it like an offer's, the market never lists the order.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { maxUint256, parseUnits, zeroAddress, type Address, type Hex } from "viem";
@@ -148,7 +148,7 @@ describe("a private offer's locked text", () => {
     expect(await open(offer, row, key)).toEqual({ status: "ok", terms: TEXT, locked: true });
   });
 
-  it("a plain text that matches (T7's public short link) still works, with or without a key", async () => {
+  it("a plain text that matches (a short link without a key) still works, with or without a key", async () => {
     const offer = makeOffer(TEXT);
     await s.send("seller", s.factory, escrowFactoryV2Abi, "publishOffer", [offer, await sign(offer), TEXT]);
     const row = (await client().v2!.offer(hashOffer(offer, ctx), s.chainId))!;
@@ -222,7 +222,7 @@ function makeOrder(text: string, over: Partial<OrderParams> = {}): { order: Orde
 const lockOrder = (escrow: Address, terms: string, key: string) => lockTerms({ ...ctx, escrow, terms, key });
 const openOrder = (row: EscrowRow, key: string | null) => orderPrivateText({ ...ctx, order: row, key });
 
-describe("a private order's locked text (v2-plan S3c)", () => {
+describe("a private order's locked text", () => {
   beforeAll(async () => {
     await s.send("dao", s.usdc, s.abi("MockERC20"), "mint", [s.accounts.buyer.address, parseUnits("10000", 6)]);
     await s.send("buyer", s.usdc, s.abi("MockERC20"), "approve", [s.factory, maxUint256]);
@@ -276,7 +276,7 @@ describe("a private order's locked text (v2-plan S3c)", () => {
     expect(await openOrder(row, key)).toEqual({ status: "wrong-key" });
   });
 
-  it("a private order with no text (the long link, or before D24) says none", async () => {
+  it("a private order with no text (shared by its long link, or from an older factory) says none", async () => {
     const { order, escrow } = makeOrder(ORDER_TEXT);
     await s.send("buyer", s.factory, escrowFactoryV2Abi, "createOrder", [order, ""]);
     const row = (await client().v2!.escrow(escrow, s.chainId))!;

@@ -1,7 +1,7 @@
 /**
- * The payout tree of one PartnerPayouts contract (core/docs/partners-spec.md §6.2), read back from the file the
- * monthly script publishes (`tree-<chain>.json`, OpenZeppelin `StandardMerkleTree.dump()` format "standard-v1") at the
- * URL of the latest `RootSet`. zen.land takes a partner's proof from here.
+ * The payout tree of one PartnerPayouts contract, read back from the file the DAO's monthly payout script publishes
+ * (`tree-<chain>.json`, OpenZeppelin `StandardMerkleTree.dump()` format "standard-v1") at the URL of the latest
+ * `RootSet`. zen.land takes a partner's proof from here.
  *
  * Rules (each tested, also against @openzeppelin/merkle-tree):
  * - Leaf values: [chain id, PartnerPayouts address, account, token, cumulative amount] with the types below; leaf =

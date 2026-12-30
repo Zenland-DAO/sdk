@@ -1,6 +1,6 @@
 /**
- * verifyOfferSignature for a seller that has code decides as the factory (EscrowFactoryV2._signatureValid; audit A-22).
- * No chain: a stub RPC answers the reads.
+ * verifyOfferSignature for a seller that has code decides as the factory (EscrowFactoryV2._signatureValid). No chain: a
+ * stub RPC answers the reads.
  * - The ERC-1271 answer must be the whole 32-byte word `0x1626ba7e00…00` (OpenZeppelin's isValidERC1271SignatureNow),
  *   not only its first 4 bytes.
  * - A 6492 envelope for a deployed seller is judged by ERC-1271 on its inner signature alone; the envelope's call is

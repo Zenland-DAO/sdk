@@ -1,5 +1,6 @@
 /**
- * Zenland v2 (offers, orders, 4 chains, agents without the registry in the escrow). Spec: core/docs/v2-spec.md.
+ * Zenland v2 (offers, orders, 4 chains, agents without the registry in the escrow). Contract spec: docs/v2-spec.md in
+ * Zenland-DAO/core.
  */
 
 export { escrowFactoryV2Abi, escrowV2Abi, agentRegistryV2Abi } from "./abis";

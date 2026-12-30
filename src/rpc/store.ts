@@ -5,8 +5,8 @@
  * that the RPC data source produces the same rows the indexer would.
  * Keep the two in sync when handler logic changes.
  *
- * v2 events (core/docs/v2-spec.md §7) have no indexer handler: the indexer stays v1-only (W14). They are handled
- * only here. Invariants (test/rpc/replay-v2.test.ts replays real contract logs and compares with chain reads):
+ * v2 events have no indexer handler: the indexer knows only v1. They are handled only here. Invariants
+ * (test/rpc/replay-v2.test.ts replays real contract logs and compares with chain reads):
  * - an escrow row's `state` equals the escrow's `state()` after every event;
  * - `currentTVL` = sum of `amount` over non-terminal escrows (held order fees are not counted);
  * - held order fees are 0 once the seller committed (FeesPaid) or the order was refunded.
@@ -17,7 +17,7 @@ import { MAX_SIGNATURE_BYTES, ROLE_ORDER, type Offer } from "../v2/offer";
 import { MAX_LISTING_TERMS_BYTES, offerTermsMatch } from "../v2/terms";
 import { isLockedTerms } from "../v2/lockedTerms";
 
-/** Published signatures kept per offer hash (OfferRow.signatures, audit AU9-N5). */
+/** Published signatures kept per offer hash (OfferRow.signatures). */
 export const MAX_OFFER_SIGNATURES = 3;
 /** Locked terms texts kept per private offer (OfferRow.lockedTexts): the seller's first few publishes. */
 export const MAX_LOCKED_TEXTS = 3;
@@ -27,14 +27,14 @@ export const MAX_LOCKED_TEXTS = 3;
  * or row shapes change: persisted snapshots with another version are
  * discarded and rebuilt from chain.
  */
-export const STATE_VERSION = 9; // 9: up to 3 locked terms texts per private offer (lockedTexts, v2-plan S3b); 8: an offer keeps only the terms text that rebuilds its termsHash (spec §7); 7: up to 3 published signatures per offer (audit AU9-N5); 6: listing terms texts (spec D21: OfferTermsText, OrderTermsText); 5: offer approve/revoke kept per sender, only the seller's counts (audit A-16); 4: listings keep the shortest signature under the cap (D17); 3: AgentRegistryV2 history (agentHistory); 2: v2 escrows (offers, orders), offers, order applications; agent cleared on timeout
+export const STATE_VERSION = 9; // 9: up to 3 locked terms texts per private offer (lockedTexts); 8: an offer keeps only the terms text that rebuilds its termsHash; 7: up to 3 published signatures per offer; 6: listing terms texts (OfferTermsText, OrderTermsText); 5: offer approve/revoke kept per sender, only the seller's counts; 4: listings keep the shortest signature under the cap; 3: AgentRegistryV2 history (agentHistory); 2: v2 escrows (offers, orders), offers, order applications; agent cleared on timeout
 
 /** Zero address (lowercase) */
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 const TERMINAL_STATES = ["RELEASED", "AGENT_RESOLVED", "REFUNDED", "SPLIT"];
 
-/** EscrowState numbers (v1 0–8, v2 adds OPEN = 9; core/docs/v2-spec.md §5.2) */
+/** EscrowState numbers (v1 0–8, v2 adds OPEN = 9) */
 export const ESCROW_STATE_NAMES = [
   "PENDING",
   "ACTIVE",
@@ -52,7 +52,7 @@ export const ESCROW_STATE_NAMES = [
 /** How an escrow was created: v1 `createEscrow`, a v2 seller offer, or a v2 buyer order */
 export type EscrowRole = "V1" | "OFFER" | "ORDER";
 
-/** AGENT_REGISTRY = the v1 registry (agents table); AGENT_REGISTRY_V2 = AgentRegistryV2 (agentHistory only, Z11) */
+/** AGENT_REGISTRY = the v1 registry (agents table); AGENT_REGISTRY_V2 = AgentRegistryV2 (agentHistory only) */
 export type ContractType = "FACTORY" | "AGENT_REGISTRY" | "AGENT_REGISTRY_V2" | "ESCROW";
 
 export interface EscrowRow {
@@ -87,7 +87,7 @@ export interface EscrowRow {
   agentFeeReceived: bigint | null;
   // v2 only (v1 rows: role "V1", the rest null / false / 0)
   role: EscrowRole;
-  /** Signed title (spec D13), emitted, never stored on-chain */
+  /** Signed title, emitted, never stored on-chain */
   title: string | null;
   openMarket: boolean;
   finalSalt: string | null;
@@ -100,13 +100,13 @@ export interface EscrowRow {
   /** The accepted offer's hash (role OFFER) */
   offerHash: string | null;
   /**
-   * An open-market order's terms text from OrderTermsText (spec D21), with what its terms document needs beyond this
-   * row. Not checked here: `orderListingText` (v2/terms.ts) keeps it only if it rebuilds `termsHash`.
+   * An open-market order's terms text from OrderTermsText, with what its terms document needs beyond this row. Not
+   * checked here: `orderListingText` (v2/terms.ts) keeps it only if it rebuilds `termsHash`.
    */
   orderTerms: OrderTermsRow | null;
 }
 
-/** What OrderTermsText adds to an order's row (spec D21). */
+/** What OrderTermsText adds to an order's row. */
 export interface OrderTermsRow {
   text: string;
   /** userSalt as sent to createOrder (EscrowCreatedV2 carries only finalSalt) */
@@ -117,13 +117,13 @@ export interface OrderTermsRow {
   seller: string;
 }
 
-/** A seller's application to an open order (v2, spec §4.2) */
+/** A seller's application to an open order (v2) */
 export interface ApplicationRow {
   /** `${escrow}-${seller}` */
   id: string;
   escrow: string;
   seller: string;
-  /** ≤ 280 bytes, emitted only; the interface may hide it (Z5) */
+  /** ≤ 280 bytes, emitted only; an interface may hide it */
   note: string;
   appliedAt: bigint;
   /** Set while withdrawn; a new application clears it */
@@ -164,39 +164,39 @@ export interface OfferRow {
   chainId: number;
   /**
    * The offer's seller, only from OfferPublished (the factory checked the signature) or EscrowCreatedV2; the zero
-   * address until then. Never from approve/revoke: anyone can send those for any hash (audit A-16).
+   * address until then. Never from approve/revoke: anyone can send those for any hash.
    */
   seller: string;
   offer: OfferData | null;
   /**
    * The shortest distinct signatures OfferPublished carried for this hash, shortest first, at most
-   * MAX_OFFER_SIGNATURES, never above MAX_SIGNATURE_BYTES (spec §3.6, D17). Every one verified on-chain when it was
-   * published, so a stranger's longer copy can't make each Pay dearer. More than one (audit AU9-N5): a form that
-   * verified then can stop verifying (an EIP-7702 seller changes delegate, a 1271 wallet changes owner), so Pay uses
-   * the first that still authorises (`firstAuthorisedSignature`, v2/offer.ts).
+   * MAX_OFFER_SIGNATURES, never above MAX_SIGNATURE_BYTES. Every one verified on-chain when it was published, so a
+   * stranger's longer copy can't make each Pay dearer. More than one, because a form that verified then can stop
+   * verifying (an EIP-7702 seller changes delegate, a 1271 wallet changes owner), so Pay uses the first that still
+   * authorises (`firstAuthorisedSignature`, v2/offer.ts).
    */
   signatures: string[];
   /**
-   * The terms text OfferTermsText carried for this hash (spec D21, §7): at most one, the first that rebuilds the
-   * offer's `termsHash`. Anyone may republish a signed offer with any text; a text that doesn't match is dropped
-   * when replayed, so wrong texts can neither crowd out the seller's nor grow anyone's snapshot.
-   * `offerListingText` (v2/terms.ts) still re-checks it ("" when the hash commits to an empty text).
+   * The terms text OfferTermsText carried for this hash: at most one, the first that rebuilds the offer's `termsHash`.
+   * Anyone may republish a signed offer with any text; a text that doesn't match is dropped when replayed, so wrong
+   * texts can neither crowd out the seller's nor grow anyone's snapshot. `offerListingText` (v2/terms.ts) still
+   * re-checks it ("" when the hash commits to an empty text).
    */
   termsTexts: string[];
   /**
    * Locked terms texts (v2/lockedTerms.ts, "zl1." prefix) OfferTermsText carried for a private offer
    * (`openMarket = false`): the first MAX_LOCKED_TEXTS, at most MAX_LISTING_TERMS_BYTES each. They can't be checked
    * without the link's key, so they are kept unchecked; that is safe because the factory lets only the seller publish
-   * a private offer (A-28), so no stranger can add one. `offerPrivateText` opens them and checks the `termsHash`.
+   * a private offer, so no stranger can add one. `offerPrivateText` opens them and checks the `termsHash`.
    */
   lockedTexts: string[];
-  /** First OfferPublished with a signature the store keeps (spec §3.6: the SDK dedupes by hash) */
+  /** First OfferPublished with a signature the store keeps (republished copies of the same offer share one row) */
   publishedAt: bigint | null;
   /** The seller's own approve/revoke (`statusBySender[seller]`); null while the seller is unknown */
   approvedAt: bigint | null;
   revokedAt: bigint | null;
   /**
-   * approve/revoke by whoever sent them, keyed by lowercase sender, as the factory keys `offerStatus` (spec §3.2): a
+   * approve/revoke by whoever sent them, keyed by lowercase sender, as the factory keys `offerStatus`: a
    * stranger's revoke of this hash changes nothing on-chain, so it changes nothing here either. Use `offerStatusOf`
    * when you know the seller but the row doesn't yet (a private offer revoked before anyone paid it).
    */
@@ -274,8 +274,8 @@ export type AgentHistoryKind =
   | "UNFROZEN";
 
 /**
- * One trust-relevant event of an agent in AgentRegistryV2 (spec §14), for profiles: who was slashed or frozen, and
- * when they asked to leave. Current values (stakes, status) are read live from the registry, not from here.
+ * One trust-relevant event of an agent in AgentRegistryV2, for profiles: who was slashed or frozen, and when they asked
+ * to leave. Current values (stakes, status) are read live from the registry, not from here.
  */
 export interface AgentHistoryRow {
   /** `${txHash}-${logIndex}` */
@@ -376,12 +376,13 @@ function utf8Length(text: string): number {
   return new TextEncoder().encode(text).length;
 }
 
-/** Escrow implementation version of escrow v2 (spec D12; v2/chains.ts V2_VERSION) */
+/** Escrow implementation version of escrow v2 (v2/chains.ts V2_VERSION) */
 const V2_ESCROW_VERSION = 2n;
 
 /**
- * Does `text` rebuild this offer's termsHash (D16 document with the chain, the factory that emitted the event and
- * the predicted escrow)? Only escrow v2 offers can be checked; anything else is dropped (fail closed: no listing).
+ * Does `text` rebuild this offer's termsHash (the terms document of v2/terms.ts, with the chain, the factory that
+ * emitted the event and the predicted escrow)? Only escrow v2 offers can be checked; anything else is dropped (fail
+ * closed: no listing).
  */
 function offerTextMatches(state: ChainState, factory: string, offer: OfferData, text: string): boolean {
   if (offer.version !== V2_ESCROW_VERSION || state.escrowV2Implementation === null) return false;
@@ -492,7 +493,7 @@ function offerRow(state: ChainState, offerHash: string): OfferRow {
   return row;
 }
 
-/** The approve/revoke that count for `seller`'s offer: only the seller's own (audit A-16). */
+/** The approve/revoke that count for `seller`'s offer: only the seller's own. */
 export function offerStatusOf(row: Pick<OfferRow, "statusBySender">, seller: string): OfferStatusEntry {
   return row.statusBySender[lower(seller)] ?? { approvedAt: null, revokedAt: null };
 }
@@ -711,7 +712,7 @@ export function applyEvent(
       const row = offerRow(state, args.offerHash);
       setOfferSeller(row, args.seller); // the hash commits to the seller, so every publish names the same one
       const bytes = (args.signature.length - 2) / 2;
-      // Factories before D17 emitted any length; one oversized log must not reach every user's snapshot.
+      // An older factory emitted signatures of any length; one oversized log must not reach every user's snapshot.
       if (bytes <= MAX_SIGNATURE_BYTES) {
         if (row.publishedAt === null) {
           row.offer = { ...args.offer };
@@ -727,16 +728,16 @@ export function applyEvent(
     }
 
     case "FACTORY:OfferTermsText": {
-      // Right after an OfferPublished of the same hash (spec D21). Kept only if it rebuilds the offer's termsHash,
-      // and only the first such text (spec §7): a stranger can republish a signed offer with any text, so an
-      // unchecked text could crowd out the seller's (audit A-27) and every kept text rides in every snapshot.
+      // Right after an OfferPublished of the same hash. Kept only if it rebuilds the offer's termsHash, and only the
+      // first such text: a stranger can republish a signed offer with any text, so an unchecked text could crowd out
+      // the seller's and every kept text rides in every snapshot.
       const row = state.offers.get(lower(args.offerHash));
       const text: string = args.termsText;
       if (!row?.offer || utf8Length(text) > MAX_LISTING_TERMS_BYTES) return;
       if (row.termsTexts.length === 0 && offerTextMatches(state, event.address, row.offer, text)) {
         row.termsTexts.push(text);
       } else if (
-        // A private offer's locked text (v2-plan S3b): only its seller can publish it (A-28), so it is kept unchecked.
+        // A private offer's locked text: only its seller can publish it, so it is kept unchecked.
         !row.offer.openMarket &&
         isLockedTerms(text) &&
         row.lockedTexts.length < MAX_LOCKED_TEXTS &&
@@ -755,7 +756,7 @@ export function applyEvent(
     }
 
     case "FACTORY:OrderTermsText": {
-      // Only createOrder emits it, once, right after the order's EscrowCreatedV2 (spec D21).
+      // Only createOrder emits it, once, right after the order's EscrowCreatedV2.
       const row = state.escrows.get(lower(args.escrow));
       if (row && row.role === "ORDER" && row.orderTerms === null && utf8Length(args.termsText) <= MAX_LISTING_TERMS_BYTES) {
         row.orderTerms = {
@@ -770,7 +771,7 @@ export function applyEvent(
 
     case "FACTORY:OfferApproved":
     case "FACTORY:OfferRevoked": {
-      // Keyed by the sender, as on-chain: a stranger's call only writes the stranger's entry (audit A-16).
+      // Keyed by the sender, as on-chain: a stranger's call only writes the stranger's entry.
       const row = offerRow(state, args.offerHash);
       const entry = (row.statusBySender[lower(args.seller)] ??= { approvedAt: null, revokedAt: null });
       if (event.eventName === "OfferApproved") entry.approvedAt ??= timestamp;
@@ -1229,7 +1230,7 @@ export function applyEvent(
         escrowRecord.state = "REFUNDED";
         escrowRecord.resolvedAt = timestamp;
         escrowRecord.buyerReceived = args.amount;
-        // v2 orders refund their held fees with the amount (spec §4.3)
+        // v2 orders refund their held fees with the amount
         escrowRecord.heldProtocolFee = 0n;
         escrowRecord.heldAssignmentFee = 0n;
         if (!alreadyFinalized) releaseTvl(state, escrowRecord.amount);

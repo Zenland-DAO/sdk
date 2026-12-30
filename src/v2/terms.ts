@@ -1,5 +1,5 @@
 /**
- * The v2 terms document and `termsHash` (core spec D16). Mirror of pdf-service's `src/v2/terms-document.ts`.
+ * The v2 terms document and `termsHash`. Mirror of pdf-service's `src/v2/terms-document.ts`.
  *
  *   termsHash = keccak256(utf8(termsDocument(agreement)))
  *
@@ -23,7 +23,7 @@ export const TERMS_SCHEMA_V2 = "zenland.terms.v2";
 /** pdf-service refuses longer text; the text rides inside the offer link. */
 export const MAX_TERMS_BYTES = 20_000;
 /**
- * A market listing's text is emitted on-chain (spec D21): the factory refuses more than this many UTF-8 bytes
+ * A market listing's text is emitted on-chain: the factory refuses more than this many UTF-8 bytes
  * (`MAX_TERMS_TEXT_LENGTH`). A listed offer or order must keep its text within it; private links keep MAX_TERMS_BYTES.
  */
 export const MAX_LISTING_TERMS_BYTES = 10_000;
@@ -123,9 +123,9 @@ export function offerTermsMatch(args: {
 }
 
 /**
- * The terms text of a market offer (spec D21): the first text the chain carried for it (OfferTermsText, kept by
- * the store as `termsTexts`) that rebuilds its `termsHash`, else "" when the hash commits to an empty text, else
- * null: no text anyone can check, so the offer must not be shown as a listing with terms.
+ * The terms text of a market offer: the first text the chain carried for it (OfferTermsText, kept by the store as
+ * `termsTexts`) that rebuilds its `termsHash`, else "" when the hash commits to an empty text, else null: no text
+ * anyone can check, so the offer must not be shown as a listing with terms.
  * @param implementation escrow implementation for `offer.version` (factory `escrowImplementations(version)`)
  */
 export function offerListingText(args: {
@@ -158,8 +158,8 @@ export interface OrderTermsSource {
 }
 
 /**
- * The terms text of an open-market order (spec D21): OrderTermsText's text if it rebuilds the order's `termsHash`,
- * "" when the order emitted none and the hash commits to an empty text, else null (no checkable text).
+ * The terms text of an open-market order: OrderTermsText's text if it rebuilds the order's `termsHash`, "" when the
+ * order emitted none and the hash commits to an empty text, else null (no checkable text).
  */
 export function orderListingText(args: { chainId: number; factory: Address; order: OrderTermsSource }): string | null {
   const o = args.order;

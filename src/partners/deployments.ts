@@ -1,23 +1,21 @@
 /**
- * Where the partner program's contracts live (core/docs/partners-spec.md §2, §8; core deploy/partners).
+ * Where the partner program's contracts live.
  *
  * Rules this file encodes:
  * - `PartnerCodes` exists once, on Base (Base Sepolia for the testnets), and every chain's deals name it in their
- *   suffix (PS2). Its address is CreateX CREATE2 of its bytecode with no constructor arguments, so it is the same on
+ *   suffix. Its address is CreateX CREATE2 of its bytecode with no constructor arguments, so it is the same on
  *   Base and Base Sepolia and known before anyone deploys it.
- * - `PartnerPayouts` is one per chain; its address follows its bytecode and its owner (the v2 factory's owner there),
- *   so mainnet's is unknown until the new Zenland DAO exists (Z19). null = not known yet.
- * - Both addresses follow the production build of core `partners` byte for byte (metadata included): any edit to the
- *   contracts (the audit pass, P9) moves them. They are printed by core's `deploy/partners` plan; copy them here then.
- *   Values below: PartnerCodes from core `partners` after the audit fixes (P9b), PartnerPayouts @ d4df19e (unchanged
- *   since), production build. Deployed on the 3 testnets 2026-12-27 (P10, core deploy/deployments/*-partners.json);
- *   mainnet in P11.
+ * - `PartnerPayouts` is one per chain; its address follows its bytecode and its owner (the v2 factory's owner there).
+ *   null = not known yet.
+ * - Both addresses follow the contracts' production build byte for byte (metadata included): any edit to the contracts,
+ *   comments too, moves them, and the new ones must be copied here.
+ * - Deployed on the three testnets only; not on any mainnet yet.
  * - The deploy blocks bound log reads (logs.ts): a public RPC refuses eth_getLogs from block 0.
  */
 
 import type { Address } from "viem";
 
-/** The registry a suffix names: the PartnerCodes contract and the chain it lives on (spec §3.1). */
+/** The registry a suffix names: the PartnerCodes contract and the chain it lives on. */
 export interface PartnerRegistry {
   address: Address;
   chainId: number;
@@ -44,7 +42,7 @@ export function partnerRegistryFor(chainId: number): PartnerRegistry | undefined
   return undefined;
 }
 
-/** PartnerPayouts per chain id. Testnets: owned by test DAO 3 (Sepolia) and its alias (Arbitrum/Base Sepolia). */
+/** PartnerPayouts per chain id. Testnets: owned by the test DAO (Sepolia) and its alias address (Arbitrum and Base Sepolia). */
 export const PARTNER_PAYOUTS: Record<number, Address | null> = {
   1: null,
   42161: null,
@@ -76,7 +74,7 @@ export function partnerDeployBlock(chainId: number, address: Address): bigint | 
  */
 export const PARTNER_SHARE_BPS = 5000;
 
-/** EntryPoints whose `handleOps` the decoder reads (spec §3.2 step 3b): v0.7 (NYKNYC's Kernel 3.3) and v0.8. */
+/** EntryPoints whose `handleOps` the decoder reads (decode.ts): v0.7 (NYKNYC's Kernel 3.3) and v0.8. */
 export const PARTNER_ENTRY_POINTS: readonly Address[] = [
   "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
   "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",

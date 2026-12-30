@@ -1,7 +1,8 @@
 /**
- * The partner program (core/docs/partners-spec.md; partner plan step P4): the suffix a paying call carries,
- * the decoder that finds it in a deal's transaction, PartnerCodes and PartnerPayouts reads, the payout tree, the
- * monthly cycle and the partner page's summary. Contracts don't read any of it: the monthly script and zen.land do.
+ * The partner program (not live on any mainnet; addresses and terms may still change): the suffix a paying call
+ * carries, the decoder that finds it in a deal's transaction, PartnerCodes and PartnerPayouts reads, the payout tree,
+ * the monthly cycle and the partner page's summary. The escrow contracts never read the suffix: the DAO's monthly
+ * payout script and zen.land do.
  */
 
 export { partnerCodesAbi, partnerPayoutsAbi } from "./abis";

@@ -1,5 +1,5 @@
 /**
- * The partner code a paying call carries (core/docs/partners-spec.md §1.1, §3.1, §3.2 step 4).
+ * The partner code a paying call carries.
  *
  * Bytes, exactly ox's `Attribution.toDataSuffix` for ERC-8021 schema 1 (tested against ox):
  *   registry (20 B) ‖ registry chain id (big-endian, minimal) ‖ its length (1 B) ‖ code (ASCII) ‖ code length (1 B)
@@ -17,7 +17,7 @@
 import { bytesToHex, getAddress, type Address, type Hex } from "viem";
 import type { PartnerRegistry } from "./deployments";
 
-/** The code format of PartnerCodes (spec §1.1, §9): 3–20 of a-z 0-9 -, letter or digit at both ends, no "--". */
+/** The code format of PartnerCodes: 3–20 of a-z 0-9 -, letter or digit at both ends, no "--". */
 export const PARTNER_CODE_PATTERN = /^(?=.{3,20}$)[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** The ERC-8021 marker that ends every attribution suffix. */

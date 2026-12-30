@@ -1,7 +1,7 @@
 /**
  * `@zenland/sdk/react` must take the core from `@zenland/sdk`'s own bundle, never carry a copy (tsup.config.ts,
- * coreFromIndex). A copy doubled the SDK in every zen.land page's first load (interface v2-plan H2b) and gave React
- * code a second client class. Builds the package into a temporary folder in the package and reads the ESM and CJS React bundles.
+ * coreFromIndex). A copy would double the SDK in a page's first load and give React code a second client class. Builds
+ * the package into a temporary folder in the package and reads the ESM and CJS React bundles.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";

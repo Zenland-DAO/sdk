@@ -1,22 +1,22 @@
 /**
- * The MAV rule (Z7, Z11): escrow v2 lets any address be the agent and checks no stake, so zen.land, the agents site
- * and the SDK enforce coverage here instead.
+ * The agent coverage rule, or MAV rule. MAV = the maximum value of deals an agent's stake can cover. Escrow v2 lets any
+ * address be the agent and checks no stake, so the SDK, and the interfaces built on it, enforce coverage here instead.
  *
  * Rule: an agent covers a deal when
  *     registered and eligible on the Ethereum AgentRegistryV2 (`isEligible`), and
  *     MAV ≥ this deal's amount + the amounts of the agent's other committed v2 deals on ALL chains,
  * with MAV = `getMaxArbitratableValue(agent)` (stablecoin stake in WAD × multiplier) and amounts normalised to WAD by
- * their token's decimals. Every v2 token is a USD stablecoin (Z10), so 1 token unit = 1 USD unit.
+ * their token's decimals. Every v2 token is a USD stablecoin, so 1 token unit = 1 USD unit.
  *
  * - "Committed" = a seller is bound: ACTIVE, FULFILLED, DISPUTED, AGENT_INVITED. An OPEN or PENDING order has no
  *   counterparty yet, puts nothing at the agent's risk, and its buyer can cancel it for a full refund, so it doesn't
- *   count (audit A-11: otherwise anyone could take an agent out of the picker for free). The interface checks
- *   coverage again when an order becomes committed (seller's accept, buyer's assign).
+ *   count (otherwise anyone could take an agent out of the picker for free). An interface must check coverage again
+ *   when an order becomes committed (seller's accept, buyer's assign).
  * - "Open" = any non-terminal state (committed + OPEN + PENDING): what the agents pages list as the agent's open deals.
  * - v1 escrows are not counted: they are backed by the v1 registry's stake, which the v1 registry keeps until their
  *   cases close.
  * - The deal being checked is never counted twice: an open deal with the same chain + escrow address is skipped.
- * - The open market and the agent picker show only agents with `covers: true` (W6). A private link may name anyone;
+ * - The open market and the agent picker show only agents with `covers: true`. A private link may name anyone;
  *   it shows `coveredWad` ("this agent's stake covers $X of this $Y deal") or the unregistered-agent warning.
  */
 
@@ -24,7 +24,7 @@ export const WAD_DECIMALS = 18;
 
 export const OPEN_STATES = ["OPEN", "PENDING", "ACTIVE", "FULFILLED", "DISPUTED", "AGENT_INVITED"] as const;
 
-/** States that use up an agent's MAV: a seller is bound to the deal (A-11). */
+/** States that use up an agent's MAV: a seller is bound to the deal. */
 export const COMMITTED_STATES = ["ACTIVE", "FULFILLED", "DISPUTED", "AGENT_INVITED"] as const;
 
 /** What the Ethereum registry says about the agent; null = no stake record (not registered). */
@@ -88,7 +88,7 @@ function sameDeal(a: DealAmount, b: DealAmount): boolean {
   return a.chainId === b.chainId && !!a.escrow && !!b.escrow && a.escrow.toLowerCase() === b.escrow.toLowerCase();
 }
 
-/** The one place the MAV rule lives. */
+/** Whether the agent's stake covers this deal on top of its other committed deals (the full rule: this file's header). */
 export function agentCoverage(args: {
   agent: RegistryAgentView | null;
   deal: DealAmount;

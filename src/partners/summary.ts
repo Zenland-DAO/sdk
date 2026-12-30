@@ -1,7 +1,7 @@
 /**
- * A partner's deals and earnings as far as the chain already shows them (core/docs/partners-spec.md §9, §4): the
- * partner page's estimate until the monthly cycle counts them. The monthly script (P5) is what pays; it applies the
- * same rules plus the DAO's drops, the program start the DAO voted and the $20 minimum.
+ * A partner's deals and earnings as far as the chain already shows them: the partner page's estimate until the
+ * monthly cycle counts them. The DAO's monthly payout script is what pays; it applies the same rules plus the DAO's
+ * drops, the program start the DAO voted and the $20 minimum.
  *
  * 1. `partnerDealFacts(state)`: every v2 deal of a synced chain (src/rpc/store.ts) with its creation transaction and
  *    the protocol fee that reached the treasury (offers: at creation; orders: `FeesPaid` when the seller commits).
@@ -12,7 +12,7 @@
  * Rules in `summarizePartner` (each tested against a hand-counted fixture), checked in this order:
  * - registered-after-deal: the deal's block time must be strictly after the code's registration time;
  * - own-deal: neither buyer nor seller may be the code's owner or any payout address it ever had;
- * - before-program: created before `programStart` (when given; the DAO's approval, PW1);
+ * - before-program: created before `programStart` (when given: the time the DAO approved the program);
  * - token-not-listed: only the chain's whitelisted tokens (USDC, USDT);
  * - no-fee: an order refunded before the seller committed, or a zero fee; fee-not-paid-yet: an order still waiting.
  * Share = floor(fee × shareBps / 10000), per deal, in token units.

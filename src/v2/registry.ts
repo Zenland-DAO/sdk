@@ -1,5 +1,5 @@
 /**
- * Reads AgentRegistryV2 on Ethereum (spec §14.3). Every chain's deals use this one registry (Z11).
+ * Reads AgentRegistryV2 on Ethereum. Every chain's deals use this one registry.
  */
 
 import type { Address, Client } from "viem";

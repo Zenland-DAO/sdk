@@ -1,7 +1,7 @@
 /**
- * Strangers and seller offers (audit AU8, A-16 and A-17), on anvil with core's real v2 contracts.
- * - approve/revoke are keyed by the sender on-chain (spec §3.2), so a stranger's call must change nothing in the
- *   SDK's offer rows either: no delisting, no "revoked" in the seller's My deals, no taking the row's seller.
+ * Strangers and seller offers, on anvil with core's real v2 contracts.
+ * - approve/revoke are keyed by the sender on-chain, so a stranger's call must change nothing in the SDK's offer rows
+ *   either: no delisting, no "revoked" in the seller's My deals, no taking the row's seller.
  * - verifyOfferSignature decides as the factory: a rewritten signature the factory refuses is refused here too.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -114,9 +114,9 @@ function v2Client() {
 }
 
 describe("approve/revoke count only from the offer's own seller", () => {
-  // The factory keys offerStatus by msg.sender (spec §3.2): a stranger's revokeOffer(hash) changes nothing for the
-  // seller's offer on-chain, but emits OfferRevoked(stranger, hash). store.ts applies it to the row of `hash` whoever
-  // sent it, so the open market drops the listing and the seller's My deals says "revoked".
+  // The factory keys offerStatus by msg.sender: a stranger's revokeOffer(hash) changes nothing for the seller's offer
+  // on-chain, but emits OfferRevoked(stranger, hash). If store.ts applied it to the offer whoever sent it, the open
+  // market would drop the listing and the seller's My deals would say "revoked".
   it("a stranger's revoke doesn't delist a published offer", async () => {
     const offer = makeOffer();
     const sig = await signOffer(offer);
@@ -172,7 +172,7 @@ describe("approve/revoke count only from the offer's own seller", () => {
 describe("verifyOfferSignature decides as the factory", () => {
   // A link carries the signature as bytes; anyone who forwards it can rewrite them. The factory (OpenZeppelin 5
   // ECDSA.tryRecover) takes only 65-byte, low-s signatures; viem's recoverAddress / verifyHash also take the
-  // high-s twin and the 64-byte EIP-2098 form. Zen.land then shows Pay for a link that can never be paid.
+  // high-s twin and the 64-byte EIP-2098 form. Accepting those here would show Pay for a link that can never be paid.
   it("the high-s twin of a valid EOA signature is refused by the SDK as by the factory", async () => {
     const offer = makeOffer({ openMarket: false });
     const sig = await signOffer(offer);

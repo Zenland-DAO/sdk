@@ -175,6 +175,7 @@ checkOfferTerms(o, { now, taker });                         // [] = the terms ar
 await checkOfferAuthorisation(baseClient, o, sig, ctx);    // { authorised, status, signatureValid }
 
 // MAV rule: the agent's stake (Ethereum registry) covers this deal + its committed deals on all chains
+// (MAV = the maximum value of deals an agent's stake can cover)
 // (ACTIVE, FULFILLED, DISPUTED, AGENT_INVITED; an OPEN or PENDING order has no seller bound yet and doesn't count)
 agentCoverage({ agent: await readRegistryAgent(ethClient, registry, o.agent), deal, openDeals });
 ```
@@ -196,8 +197,8 @@ await client.v2!.agentCoverage({ agent, deal: { chainId: 8453, amount, decimals:
 ```
 
 The registry defaults to `V2_AGENT_REGISTRY` read through the chain 1 entry (`agentRegistry: { chainId, address,
-rpcUrl? }` overrides it). **Without a chain 1 entry `agents()` is empty**, because the registry lives on Ethereum. Configure every chain zen.land
-serves, or the MAV rule under-counts the agent's open deals.
+rpcUrl? }` overrides it). **Without a chain 1 entry `agents()` is empty**, because the registry lives on Ethereum. Configure every chain Zenland
+is on, or the MAV rule under-counts the agent's open deals.
 
 #### `zenland`
 
