@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes src/partners/abis.ts from the partner program's build artifacts in the `core` repo (branch `partners`), and
+ * Writes src/partners/abis.ts from the partner program's build artifacts in the `core` repo, and
  * test/fixtures/partner-contracts.json: ABI + creation bytecode of the two contracts the partner tests deploy on a
  * local anvil chain.
  *

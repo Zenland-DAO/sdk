@@ -46,8 +46,9 @@ function fakeNode(maxRange: bigint) {
 describe("partner log reads in ranges", () => {
   it("knows every testnet deploy block, and only those", () => {
     expect(partnerDeployBlock(84532, CODES)).toBe(77_194_609n);
-    expect(partnerDeployBlock(8453, CODES)).toBeUndefined();
-    for (const id of [11155111, 421614, 84532]) {
+    expect(partnerDeployBlock(8453, CODES)).toBe(77_198_589n);
+    expect(partnerDeployBlock(1, CODES)).toBeUndefined();
+    for (const id of [1, 42161, 8453, 11155111, 421614, 84532]) {
       expect(partnerDeployBlock(id, PARTNER_PAYOUTS[id] as Address)).toBe(PARTNER_DEPLOY_BLOCKS[id]![PARTNER_PAYOUTS[id]!.toLowerCase()]);
     }
   });

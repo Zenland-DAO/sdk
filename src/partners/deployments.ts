@@ -6,10 +6,9 @@
  *   suffix. Its address is CreateX CREATE2 of its bytecode with no constructor arguments, so it is the same on
  *   Base and Base Sepolia and known before anyone deploys it.
  * - `PartnerPayouts` is one per chain; its address follows its bytecode and its owner (the v2 factory's owner there).
- *   null = not known yet.
- * - Both addresses follow the contracts' production build byte for byte (metadata included): any edit to the contracts,
- *   comments too, moves them, and the new ones must be copied here.
- * - Deployed on the three testnets only; not on any mainnet yet.
+ *   null = not deployed there (Polygon, until the v2 contracts are).
+ * - Live on Ethereum, Arbitrum and Base since 2026-12-30 (Zenland-DAO/core `deploy/deployments/mainnet-v2/<chain>-partners.json`)
+ *   and on the three testnets (`testnet-launch-3/`).
  * - The deploy blocks bound log reads (logs.ts): a public RPC refuses eth_getLogs from block 0.
  */
 
@@ -24,7 +23,6 @@ export interface PartnerRegistry {
 const PARTNER_CODES_ADDRESS: Address = "0x6F1C1e10B3F34EA6a889eE639304001C52750821";
 
 /**
- * NOT LIVE on any mainnet: nothing is deployed at the mainnet address yet, and it may still change.
  * PartnerCodes on Base (mainnet chains' deals) and on Base Sepolia (testnet deals).
  */
 export const PARTNER_CODES: { mainnet: PartnerRegistry; testnet: PartnerRegistry } = {
@@ -42,11 +40,11 @@ export function partnerRegistryFor(chainId: number): PartnerRegistry | undefined
   return undefined;
 }
 
-/** PartnerPayouts per chain id. Testnets: owned by the test DAO (Sepolia) and its alias address (Arbitrum and Base Sepolia). */
+/** PartnerPayouts per chain id. Mainnet: owned by the DAO's timelock (Ethereum) and its alias (Arbitrum, Base). Testnets: owned by the test DAO (Sepolia) and its alias address (Arbitrum and Base Sepolia). */
 export const PARTNER_PAYOUTS: Record<number, Address | null> = {
-  1: null,
-  42161: null,
-  8453: null,
+  1: "0xEaa32254a13AE01BB7AE133e07458DCCDf7D9d25",
+  42161: "0x5c31737C36299F520874f0bcBb3006EB2CDD37DD",
+  8453: "0x5c31737C36299F520874f0bcBb3006EB2CDD37DD",
   137: null,
   11155111: "0x9d34f61Db61d513f7246A665b2EE0b75e302c243",
   421614: "0x4a28a6eE1689c09D6CEAE600fF6e2fe5f7Eb00C3",
@@ -55,6 +53,12 @@ export const PARTNER_PAYOUTS: Record<number, Address | null> = {
 
 /** The block each deployed partner contract was created in, per chain id and address (lower case). */
 export const PARTNER_DEPLOY_BLOCKS: Record<number, Record<string, bigint>> = {
+  1: { "0xeaa32254a13ae01bb7ae133e07458dccdf7d9d25": 26_742_821n },
+  42161: { "0x5c31737c36299f520874f0bcbb3006eb2cdd37dd": 538_036_229n },
+  8453: {
+    "0x6f1c1e10b3f34ea6a889ee639304001c52750821": 77_198_589n,
+    "0x5c31737c36299f520874f0bcbb3006eb2cdd37dd": 77_198_612n,
+  },
   11155111: { "0x9d34f61db61d513f7246a665b2ee0b75e302c243": 12_422_111n },
   421614: { "0x4a28a6ee1689c09d6ceae600ff6e2fe5f7eb00c3": 341_487_243n },
   84532: {
@@ -69,8 +73,8 @@ export function partnerDeployBlock(chainId: number, address: Address): bigint | 
 }
 
 /**
- * NOT LIVE, may still change. The partner's share of the protocol fee in basis points when the program starts. Only a default for
- * estimates: each monthly cycle's input carries the share the DAO voted, and that is what pays.
+ * The partner's share of the protocol fee in basis points. Only a default for estimates: each monthly cycle's input
+ * carries the share that cycle pays, and the DAO votes on it.
  */
 export const PARTNER_SHARE_BPS = 5000;
 

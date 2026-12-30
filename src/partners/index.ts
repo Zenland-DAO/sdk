@@ -1,5 +1,5 @@
 /**
- * The partner program (not live on any mainnet; addresses and terms may still change): the suffix a paying call
+ * The partner program (live on Ethereum, Arbitrum and Base): the suffix a paying call
  * carries, the decoder that finds it in a deal's transaction, PartnerCodes and PartnerPayouts reads, the payout tree,
  * the monthly cycle and the partner page's summary. The escrow contracts never read the suffix: the DAO's monthly
  * payout script and zen.land do.

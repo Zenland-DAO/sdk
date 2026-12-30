@@ -33,7 +33,6 @@ export function isPartnerCodeFormat(code: string): boolean {
 
 /**
  * The bytes zen.land appends to a paying call for `code` (lower-case hex). Throws on a code with a bad format.
- * The partner program is not live on any mainnet yet.
  */
 export function partnerSuffix(code: string, registry: PartnerRegistry): Hex {
   if (!isPartnerCodeFormat(code)) throw new Error(`not a partner code: ${JSON.stringify(code)}`);
