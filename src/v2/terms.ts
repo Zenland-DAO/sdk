@@ -46,8 +46,16 @@ export type TermsAgreement =
   | (AgreementBase & { kind: "offer"; offer: OfferTermsFields })
   | (AgreementBase & { kind: "order"; order: OrderTermsFields });
 
+/**
+ * Text as it survives UTF-8. Half an emoji (a lone surrogate, e.g. a text cut in the middle of one) has no UTF-8 form:
+ * links, signatures and contract calls all carry U+FFFD in its place, so the hash must be made of that too.
+ */
+function wellFormed(text: string): string {
+  return text.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, (m) => (m.length === 2 ? m : "\uFFFD"));
+}
+
 export function normalizeTerms(text: string): string {
-  return text.replace(/\r\n?/g, "\n");
+  return wellFormed(text).replace(/\r\n?/g, "\n");
 }
 
 type Json = string | boolean | { [k: string]: Json };
@@ -74,7 +82,7 @@ export function termsDocument(a: TermsAgreement): string {
     agentAssignmentFeeBps: f.agentAssignmentFeeBps.toString(),
     agentDisputeFeeBps: f.agentDisputeFeeBps.toString(),
     buyerProtectionTime: f.buyerProtectionTime.toString(),
-    title: f.title,
+    title: wellFormed(f.title),
     salt: f.salt.toLowerCase(),
     version: f.version.toString(),
     openMarket: f.openMarket,

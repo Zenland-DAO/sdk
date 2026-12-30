@@ -62,6 +62,20 @@ describe("terms document (same bytes as pdf-service)", () => {
   });
 });
 
+it("a title or text cut in the middle of an emoji still matches after the link", () => {
+  const half = "\uD83D"; // the first half of an emoji
+  const implementation = "0x1111111111111111111111111111111111111111" as Address;
+  const source = fromRequest(vectors.find((v) => v.request.kind === "offer")!.request);
+  if (source.kind !== "offer") throw new Error("not an offer");
+  for (const [title, terms] of [["Logo " + half, "Three logos 🎨 " + half], [half + " Logo 🎨", half + "\r\nThree logos"], ["Logo 🎨", "Three 🎨 logos"]]) {
+    const unsigned: Offer = { ...source.offer, title, termsHash: `0x${"00".repeat(32)}` };
+    const escrow = predictOfferEscrow(unsigned, V2_FACTORY, implementation);
+    const offer: Offer = { ...unsigned, termsHash: termsHash({ ...source, escrow, terms, offer: { ...source.offer, title } }) };
+    const link = decodeOfferLink(encodeOfferLink({ chainId: source.chainId, offer, signature: "0x", terms }));
+    expect(offerTermsMatch({ chainId: source.chainId, factory: V2_FACTORY, implementation, offer: link.offer, terms: link.terms }).ok).toBe(true);
+  }
+});
+
 describe("offerTermsMatch: does the signed termsHash cover the link's text?", () => {
   const a = fromRequest(vectors[0].request);
   if (a.kind !== "offer") throw new Error("vector 0 must be an offer");
