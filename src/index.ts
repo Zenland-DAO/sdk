@@ -1,18 +1,14 @@
 /**
  * @zenland/sdk
  *
- * Official SDK for interacting with the Zenland escrow protocol indexer.
+ * Official SDK for the Zenland escrow protocol.
  *
  * @example
  * ```typescript
- * import { createZenlandClient, zenland } from '@zenland/sdk';
+ * import { createZenlandClient } from '@zenland/sdk';
  *
- * // Use the default client (production API)
- * const escrows = await zenland.escrows.list();
- *
- * // Or create a custom client
- * const client = createZenlandClient({ baseUrl: 'http://localhost:42069' });
- * const agents = await client.agents.list({ onlyActive: true });
+ * const client = createZenlandClient({ rpc: { chains: [{ chainId: 8453, rpcUrl: 'https://...' }] } });
+ * const offers = await client.v2!.marketOffers();
  * ```
  */
 
@@ -26,8 +22,24 @@ export type {
   ZenlandRpcControls,
 } from "./client";
 export type { ZenlandRpcStorage } from "./rpc/snapshot";
-export { ZENLAND_DEPLOYMENTS } from "./rpc/deployments";
+export type { ZenlandV2Domain, ZenlandV2RegistryConfig } from "./rpc/v2Domain";
+export { ZENLAND_DEPLOYMENTS, buildDeployments } from "./rpc/deployments";
 export type { ZenlandDeployment } from "./rpc/deployments";
+/** Snapshot format version: a snapshot route and its readers (zen.land, agents.zen.land) must run the same one. */
+export { ESCROW_STATE_NAMES, STATE_VERSION, MAX_OFFER_SIGNATURES, MAX_LOCKED_TEXTS, offerStatusOf } from "./rpc/store";
+export type {
+  ChainState,
+  EscrowRow,
+  EscrowRole,
+  OfferRow,
+  OfferData,
+  OfferStatusEntry,
+  OrderTermsRow,
+  ApplicationRow,
+  AgentRow,
+  AgentHistoryRow,
+  AgentHistoryKind,
+} from "./rpc/store";
 
 // Domain modules (for advanced usage)
 export {
@@ -83,3 +95,9 @@ export type {
 
 // Errors
 export { ZenlandGraphQLError, ZenlandRequestError } from "./request";
+
+// v2: offers, orders, chains, the agent coverage rule (docs/v2-spec.md in Zenland-DAO/core)
+export * from "./v2";
+
+// Partner program: not live on any mainnet; addresses and terms may still change
+export * from "./partners";

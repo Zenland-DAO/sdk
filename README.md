@@ -1,6 +1,6 @@
 # @zenland/sdk
 
-Official SDK for interacting with the Zenland escrow protocol indexer.
+Official SDK for the Zenland escrow protocol: offers, orders, the open market and escrows on Ethereum, Arbitrum and Base (Polygon to follow), read straight from the chain through your own RPC endpoints.
 
 ## Installation
 
@@ -19,13 +19,22 @@ pnpm add @zenland/sdk
 The core SDK works in any JavaScript/TypeScript environment (Node.js, browsers, etc.):
 
 ```typescript
-import { createZenlandClient, zenland } from '@zenland/sdk';
+import { createZenlandClient } from '@zenland/sdk';
 
-// Use the default client (production API at https://api.zen.land)
-const escrows = await zenland.escrows.list();
+// Read from the chain: one entry per chain, with your own RPC endpoint (it must serve eth_getLogs for old
+// blocks too; many free Ethereum endpoints don't)
+const client = createZenlandClient({
+  rpc: {
+    chains: [
+      { chainId: 1, rpcUrl: 'https://...' },
+      { chainId: 42161, rpcUrl: 'https://...' },
+      { chainId: 8453, rpcUrl: 'https://...' },
+    ],
+  },
+});
 
-// Or create a custom client with a different endpoint
-const client = createZenlandClient({ baseUrl: 'http://localhost:42069' });
+// v2: offers waiting for a buyer, on every chain above
+const offers = await client.v2!.marketOffers();
 
 // Fetch escrows
 const { items, totalCount } = await client.escrows.list({ limit: 10 });
@@ -51,6 +60,9 @@ const stats = await client.protocolStats.get();
 const logs = await client.transactionLogs.getByEscrow('0x...');
 ```
 
+The hosted indexer at `api.zen.land` is retired and answers 410, so a client needs `rpc`. `baseUrl` is only for a
+Zenland indexer you host yourself.
+
 ### React Hooks
 
 For React applications, use the React integration with built-in caching via React Query:
@@ -61,16 +73,7 @@ import { ZenlandProvider, useEscrows, useAgent, useProtocolStats } from '@zenlan
 // Wrap your app with the provider
 function App() {
   return (
-    <ZenlandProvider>
-      <MyComponent />
-    </ZenlandProvider>
-  );
-}
-
-// With custom config (e.g., for local development)
-function App() {
-  return (
-    <ZenlandProvider config={{ baseUrl: 'http://localhost:42069' }}>
+    <ZenlandProvider config={{ rpc: { chains: [{ chainId: 8453, rpcUrl: 'https://...' }] } }}>
       <MyComponent />
     </ZenlandProvider>
   );
@@ -121,8 +124,8 @@ Creates a new Zenland SDK client.
 
 ```typescript
 interface ZenlandClientConfig {
-  baseUrl?: string; // Default: 'https://api.zen.land'
-  rpc?: ZenlandRpcConfig; // Read from chain via RPC instead of the indexer
+  rpc?: ZenlandRpcConfig; // Read from the chain (use this)
+  baseUrl?: string; // A self-hosted indexer; the default, api.zen.land, is retired
 }
 ```
 
@@ -153,9 +156,52 @@ Only blocks older than `confirmations` (default 64) are cached, so reorgs never
 end up in a snapshot. `client.subscribe(listener)` fires when a sync finds new
 events; `ZenlandProvider` uses it to refetch Zenland queries.
 
+#### v2: offers and orders
+
+Contract spec: [`docs/v2-spec.md`](https://github.com/Zenland-DAO/core/blob/main/docs/v2-spec.md) in `Zenland-DAO/core`.
+
+```typescript
+import { V2_CHAINS, offerTypedData, randomSalt, encodeOfferLink, decodeOfferLink,
+  checkOfferTerms, checkOfferAuthorisation, predictOfferEscrow, agentCoverage, readRegistryAgent } from '@zenland/sdk';
+
+const ctx = { chainId: 8453, factory: V2_CHAINS.base.factory! };
+const offer = { seller, buyer: zeroAddress, token, amount, agent, /* … */ salt: randomSalt(), version: 2n, openMarket: false };
+const signature = await walletClient.signTypedData({ account, ...offerTypedData(offer, ctx) }); // EOA, 1271 or 6492
+const link = encodeOfferLink({ chainId: ctx.chainId, offer, signature, terms: "" }); // compressed, URL-safe
+
+// Buyer side: decode, check the terms and the seller's authorisation (revoked / approved on-chain / signature)
+const { chainId, offer: o, signature: sig } = decodeOfferLink(link);
+checkOfferTerms(o, { now, taker });                         // [] = the terms are fine; a set o.buyer means only that wallet can accept
+await checkOfferAuthorisation(baseClient, o, sig, ctx);    // { authorised, status, signatureValid }
+
+// MAV rule: the agent's stake (Ethereum registry) covers this deal + its committed deals on all chains
+// (ACTIVE, FULFILLED, DISPUTED, AGENT_INVITED; an OPEN or PENDING order has no seller bound yet and doesn't count)
+agentCoverage({ agent: await readRegistryAgent(ethClient, registry, o.agent), deal, openDeals });
+```
+
+A chain is live when its `factoryStartBlock` in `V2_CHAINS` isn't `null`. Polygon's still is.
+
+**`client.v2` (RPC mode):** the same reads over every configured chain. Rows keep bigints (not the GraphQL string
+shape) and are copies.
+
+```typescript
+const client = createZenlandClient({ rpc: { chains: [{ chainId: 1, rpcUrl }, { chainId: 8453, rpcUrl: baseRpc }] } });
+
+await client.v2!.marketOffers();                 // open-market offers on all chains ({ chainId } narrows)
+await client.v2!.marketOrders();                 // open buyer orders waiting for a seller
+await client.v2!.applications(order, 8453);      // sellers applying to an order
+await client.v2!.escrow(address, 8453);          // pass chainId: one creator + salt = one address on every chain
+await client.v2!.agents();                       // AgentRegistryV2 on Ethereum (getAgentList + one multicall)
+await client.v2!.agentCoverage({ agent, deal: { chainId: 8453, amount, decimals: 6 } }); // MAV over all chains
+```
+
+The registry defaults to `V2_AGENT_REGISTRY` read through the chain 1 entry (`agentRegistry: { chainId, address,
+rpcUrl? }` overrides it). **Without a chain 1 entry `agents()` is empty**, because the registry lives on Ethereum. Configure every chain zen.land
+serves, or the MAV rule under-counts the agent's open deals.
+
 #### `zenland`
 
-A default client instance using the production API.
+Deprecated: a client for the retired hosted indexer. Its reads fail with HTTP 410.
 
 ### Escrows
 
@@ -234,7 +280,7 @@ Escrows can be filtered by state groups:
 ```typescript
 import { STATE_GROUPS } from '@zenland/sdk';
 
-// STATE_GROUPS.ACTIVE = ['PENDING', 'ACTIVE', 'FULFILLED']
+// STATE_GROUPS.ACTIVE = ['OPEN', 'PENDING', 'ACTIVE', 'FULFILLED']
 // STATE_GROUPS.IN_DISPUTE = ['DISPUTED', 'AGENT_INVITED']
 // STATE_GROUPS.COMPLETED = ['RELEASED', 'AGENT_RESOLVED', 'REFUNDED', 'SPLIT']
 ```

@@ -14,7 +14,7 @@ import type {
 
 /** State groups for filtering escrows */
 export const STATE_GROUPS = {
-  ACTIVE: ["PENDING", "ACTIVE", "FULFILLED"] as const,
+  ACTIVE: ["OPEN", "PENDING", "ACTIVE", "FULFILLED"] as const, // OPEN: v2 order waiting for a seller
   IN_DISPUTE: ["DISPUTED", "AGENT_INVITED"] as const,
   COMPLETED: ["RELEASED", "AGENT_RESOLVED", "REFUNDED", "SPLIT"] as const,
 } as const;

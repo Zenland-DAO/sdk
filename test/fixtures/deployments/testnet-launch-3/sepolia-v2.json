@@ -1,0 +1,51 @@
+{
+  "chain": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x43095a35f6374545668F356CF9de0897e9c2Ae72",
+  "factory": "0x582353Da1C83857618D582aa499aB0c8032C87Fb",
+  "factoryImpl": "0xD5b4D3b7969b219057619BC3127F29A23b4552B4",
+  "escrowV2": "0xE9dB49695864b80D2e1Ebbf1D189F5b544bCC16f",
+  "sigDeployer": "0x74323c7A748C6C7622F5F5674fAedbC149D45972",
+  "feeManager": "0x99fE88BbA74Cc4822D87a819f166aAa9ec7fAdA3",
+  "owner": "0x80501335B8A58000C7fBd077eFA67ff057E6D0b1",
+  "agentRegistryV2": "0x3C99aEC3641ba7640D4629f85e00194f6E042013",
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "decimals": 6
+    }
+  ],
+  "sellerAcceptTime": "3600",
+  "agentRegistryV2StartBlock": "12361995",
+  "txs": [
+    {
+      "nonce": 44,
+      "kind": "createx",
+      "label": "Erc6492Deployer (CreateX)",
+      "hash": "0xac1c5d32fc1ae05d0d67fdc4d22531dcb8fd2f785ba73ddf6028e526f9eed030",
+      "block": "12361992"
+    },
+    {
+      "nonce": 45,
+      "kind": "createx",
+      "label": "EscrowImplementationV2 = escrow version 2 (CreateX)",
+      "hash": "0x9533950e76b6076fcd8786c5c955841a6615ffd76ca698ae446f316fa95a59e9",
+      "block": "12361993"
+    },
+    {
+      "nonce": 46,
+      "kind": "create",
+      "label": "EscrowFactoryV2 implementation (SIG_DEPLOYER = Erc6492Deployer)",
+      "hash": "0x887296a376775a758282098bbe012f89a3d7b10a532f2982eb0d86734afdd79a",
+      "block": "12361994"
+    },
+    {
+      "nonce": 47,
+      "kind": "create",
+      "label": "AgentRegistryV2(timelock, DAO token, FeeManager)",
+      "hash": "0xe243656559ce77574462576a090456ee3cf6add2b8c70a5d977aa48dc72af687",
+      "block": "12361995"
+    }
+  ]
+}

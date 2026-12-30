@@ -1,0 +1,35 @@
+{
+  "note": "Frozen format of a private order's locked terms (src/v2/lockedTerms.ts, v2-plan S3c, core spec D24): the offer format with AAD tag \"zenland.order.1\" and the escrow address. Never edit: a changed vector means old on-chain texts no longer open. Cross-checked with Python's cryptography AES-GCM + zlib (2026-12-28).",
+  "vectors": [
+    {
+      "name": "order, short English, Ethereum",
+      "chainId": 1,
+      "factory": "0xF6b204a9C178e1B1f4F8CA474c4942b657AEFc3F",
+      "escrow": "0x00000000000000000000000000000000000000ab",
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "iv": "000102030405060708090a0b",
+      "terms": "Translate 20 pages from English to Spanish. Delivery as DOCX within 5 days of payment.",
+      "text": "zl1.AAECAwQFBgcICQoLSs7tEUXV0h5N6iuYOeHmrduN71VLm7l_8UGBBo-ym9yrqYR16aue_TKFuOfT9OoWwF-V5UOxgsOj9xKfj4jyxzyNG4KRImfR_vUEppmLM1mMY87pDRf6kGCbcm4lGtjPSN5h"
+    },
+    {
+      "name": "order, markdown, CRLF and Cyrillic, Base Sepolia",
+      "chainId": 84532,
+      "factory": "0x5823C94bE1D53D8fA2DaC2bB2E1A8CdE0b9A87Fb",
+      "escrow": "0x0123456789abcdef0123456789abcdef01234567",
+      "key": "__________________________________________8",
+      "iv": "ffeeddccbbaa998877665544",
+      "terms": "## Что нужно\r\nПеревод 20 страниц.\r\n\r\nСрок — 5 дней. 中文 ✓",
+      "text": "zl1._-7dzLuqmYh3ZlVEyRewA7xwAZItuTr72VS2_U7iCVZ9gjmQ8eQJFXrQmqpHL4oZhbi3APILDATTZH0rNuMbvJIKLQO9g3_j_lscgx0Tu-rs78-OvVYkO-pvbIlGfFaLNK1PAkXicpiirTwID5FVgH9eRXV_yTU"
+    },
+    {
+      "name": "order, same key, iv and terms as the first offer vector: another text",
+      "chainId": 1,
+      "factory": "0xF6b204a9C178e1B1f4F8CA474c4942b657AEFc3F",
+      "escrow": "0xabababababababababababababababababababab",
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "iv": "000102030405060708090a0b",
+      "terms": "Logo, colour palette and a one-page brand guide. Two rounds of changes. SVG, PNG and PDF within 10 days of payment.",
+      "text": "zl1.AAECAwQFBgcICQoLWsmXEUHV0h5c6muIiYjE7muQw2QszPnxOYrrtFzVvVq3uHlWfMOZdu6HfQAUlav8bPmiMhpYkh0IL8Y0A29izJoqvTiE_T3o_4fK9nWNcz9EPGYIKl0-Nq0D_yWGLvl6CmqV5X2J6hl08gel5PanmvlcVpo"
+    }
+  ]
+}

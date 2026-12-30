@@ -1,0 +1,29 @@
+{
+  "chain": "base",
+  "chainId": 8453,
+  "deployer": "0x3333333333333333333333333333333333333333",
+  "factory": "0x207b5d2C9E04D54BF027d1998b2efBB4Aa8ed18b",
+  "factoryImpl": "0xEd7f139B3E406d84089acC24F2399eAC68880266",
+  "escrowV2": "0x8433E303C566cB15EAf015a575b8d48278E93beb",
+  "sigDeployer": "0x6492000000000000000000000000000000006492",
+  "feeManager": "0x1111111111111111111111111111111111111111",
+  "owner": "0x2222222222222222222222222222222222222222",
+  "factoryStartBlock": "72000002",
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6
+    }
+  ],
+  "sellerAcceptTime": "604800",
+  "txs": [
+    {
+      "nonce": 10,
+      "kind": "proxy",
+      "label": "ERC1967Proxy (factory)",
+      "hash": "0xabababababababababababababababababababababababababababababababab",
+      "block": "72000002"
+    }
+  ]
+}

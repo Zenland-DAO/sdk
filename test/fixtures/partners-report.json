@@ -1,0 +1,276 @@
+{
+  "format": 1,
+  "cycle": "2027-04",
+  "number": 202704,
+  "shareBps": 5000,
+  "chains": {
+    "arbitrum": {
+      "chainId": 31338,
+      "payouts": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+      "tokens": [
+        {
+          "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "symbol": "USDC",
+          "decimals": 6,
+          "deals": 1,
+          "volume": "500000000",
+          "fees": "5000000",
+          "counted": "2500000",
+          "released": "0",
+          "pending": "2500000",
+          "cumulative": "25000000",
+          "claimed": "25000000",
+          "balance": "0",
+          "funding": "0",
+          "treasuryBalance": "30000000"
+        }
+      ],
+      "root": "0x38e8036bc42b3ad26dce3e7be30413ebd0b72bed1733bcaea66b694711b03fd5",
+      "treeFile": "tree-arbitrum.json",
+      "treeUri": "https://raw.githubusercontent.com/Zenland-DAO/core/main/deploy/partners/cycles-test/2027-04/tree-arbitrum.json",
+      "onChainRoot": "0x38e8036bc42b3ad26dce3e7be30413ebd0b72bed1733bcaea66b694711b03fd5",
+      "onChainCycle": 202703,
+      "setRoot": false
+    },
+    "base": {
+      "chainId": 31337,
+      "payouts": "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+      "tokens": [
+        {
+          "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "symbol": "USDC",
+          "decimals": 6,
+          "deals": 3,
+          "volume": "7000000000",
+          "fees": "70000000",
+          "counted": "35000000",
+          "released": "22500000",
+          "pending": "18000000",
+          "cumulative": "42500000",
+          "claimed": "0",
+          "balance": "0",
+          "funding": "42500000",
+          "treasuryBalance": "150000000"
+        }
+      ],
+      "root": "0xfc6544e1bb37058ade6787da4a8f2aea41b446a9203a4c3d57a6af37cad9404b",
+      "treeFile": "tree-base.json",
+      "treeUri": "https://raw.githubusercontent.com/Zenland-DAO/core/main/deploy/partners/cycles-test/2027-04/tree-base.json",
+      "onChainRoot": "0x8ec197dfb1e834327dd9685894e4aeda4d214df454e95bad0a890084d059715d",
+      "onChainCycle": 202703,
+      "setRoot": true
+    }
+  },
+  "codes": [
+    {
+      "code": "alice",
+      "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "payout": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "registeredAt": 1798761601,
+      "dropped": false,
+      "amounts": [
+        {
+          "chain": "arbitrum",
+          "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "symbol": "USDC",
+          "minimum": "20000000",
+          "deals": 1,
+          "volume": "500000000",
+          "fees": "5000000",
+          "counted": "2500000",
+          "pendingBefore": "0",
+          "released": "0",
+          "pending": "2500000"
+        },
+        {
+          "chain": "base",
+          "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "symbol": "USDC",
+          "minimum": "20000000",
+          "deals": 2,
+          "volume": "3000000000",
+          "fees": "30000000",
+          "counted": "15000000",
+          "pendingBefore": "0",
+          "released": "0",
+          "pending": "15000000"
+        }
+      ]
+    },
+    {
+      "code": "bob-tg",
+      "owner": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "payout": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "registeredAt": 1798761603,
+      "dropped": false,
+      "amounts": [
+        {
+          "chain": "base",
+          "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "symbol": "USDC",
+          "minimum": "20000000",
+          "deals": 1,
+          "volume": "4000000000",
+          "fees": "40000000",
+          "counted": "20000000",
+          "pendingBefore": "2500000",
+          "released": "22500000",
+          "pending": "0"
+        }
+      ]
+    },
+    {
+      "code": "carol",
+      "owner": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "payout": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+      "registeredAt": 1798761604,
+      "dropped": true,
+      "amounts": [
+        {
+          "chain": "base",
+          "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+          "symbol": "USDC",
+          "minimum": "20000000",
+          "deals": 0,
+          "volume": "0",
+          "fees": "0",
+          "counted": "0",
+          "pendingBefore": "3000000",
+          "released": "0",
+          "pending": "3000000"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "chain": "arbitrum",
+      "account": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "symbol": "USDC",
+      "before": "25000000",
+      "released": "0",
+      "cumulative": "25000000"
+    },
+    {
+      "chain": "base",
+      "account": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "symbol": "USDC",
+      "before": "20000000",
+      "released": "0",
+      "cumulative": "20000000"
+    },
+    {
+      "chain": "base",
+      "account": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "symbol": "USDC",
+      "before": "0",
+      "released": "22500000",
+      "cumulative": "22500000"
+    }
+  ],
+  "deals": [
+    {
+      "chain": "arbitrum",
+      "escrow": "0x07dcfd0bF29e8fCD4B714E3B45D029c9c8C2B2fF",
+      "txHash": "0x32931d1ed647beca3ec8961733b7192d2eff99ff15bf96ad787f946b3c3092d0",
+      "role": "offer",
+      "code": "alice",
+      "via": "eoa",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "amount": "500000000",
+      "fee": "5000000",
+      "share": "2500000",
+      "createdAt": 1802649602,
+      "feeAt": 1802649602,
+      "counted": true,
+      "reason": null,
+      "reinstated": false
+    },
+    {
+      "chain": "base",
+      "escrow": "0x80BBAdaCbf94b703E0A13d6Bf1d427461B4f48a2",
+      "txHash": "0xf2dfc4a4f0c1558efc4af8564d703339afad2d80dfd4dadad0041e1b67b87ee7",
+      "role": "offer",
+      "code": "alice",
+      "via": "eoa",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "amount": "2000000000",
+      "fee": "20000000",
+      "share": "10000000",
+      "createdAt": 1799539222,
+      "feeAt": 1799539222,
+      "counted": true,
+      "reason": null,
+      "reinstated": true
+    },
+    {
+      "chain": "base",
+      "escrow": "0x09702CF9cCA243C205F4E11E6EFbdE8d9DF92279",
+      "txHash": "0x5c4751784204dc10da1454456cecc1c93a4ecdc0aaed3c99597172ffbcb11b9b",
+      "role": "order",
+      "code": "alice",
+      "via": "eoa",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "amount": "1000000000",
+      "fee": "10000000",
+      "share": "5000000",
+      "createdAt": 1800403202,
+      "feeAt": 1802217601,
+      "counted": true,
+      "reason": null,
+      "reinstated": false
+    },
+    {
+      "chain": "base",
+      "escrow": "0x403Fff6147d5012b0D60fd2fB4496fDAA03f86D3",
+      "txHash": "0xc7c62a68488f1b185b91f0ac8e1aaafd4aab0e073b1587ad08cf938888826ead",
+      "role": "offer",
+      "code": "bob-tg",
+      "via": "eoa",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "amount": "4000000000",
+      "fee": "40000000",
+      "share": "20000000",
+      "createdAt": 1802217603,
+      "feeAt": 1802217603,
+      "counted": true,
+      "reason": null,
+      "reinstated": false
+    },
+    {
+      "chain": "base",
+      "escrow": "0xefAE7545fB6f8F4CB60315590F5eC60276Edee0F",
+      "txHash": "0x4213445966d27116790be0c72bd3a86e6de23946f16aec0f0970f49593e0f38e",
+      "role": "offer",
+      "code": "carol",
+      "via": "eoa",
+      "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "amount": "1000000000",
+      "fee": "10000000",
+      "share": "0",
+      "createdAt": 1802217605,
+      "feeAt": 1802217605,
+      "counted": false,
+      "reason": "code-dropped",
+      "reinstated": false
+    }
+  ],
+  "drops": [
+    {
+      "code": "carol",
+      "reason": "promised returns in her posts"
+    }
+  ],
+  "reinstated": [
+    {
+      "chain": "base",
+      "escrow": "0x80BBAdaCbf94b703E0A13d6Bf1d427461B4f48a2",
+      "droppedIn": "2027-03",
+      "reason": "buyer checked: a real customer"
+    }
+  ],
+  "warnings": []
+}
