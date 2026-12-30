@@ -1,0 +1,260 @@
+{
+  "chain": "arbitrumSepolia",
+  "chainId": 421614,
+  "deployer": "0x43095a35f6374545668F356CF9de0897e9c2Ae72",
+  "factory": "0x582353Da1C83857618D582aa499aB0c8032C87Fb",
+  "factoryImpl": "0xBAc169Bd43DB005F78cbD8c08e398C9631Ba2C1f",
+  "escrowV2": "0xE9dB49695864b80D2e1Ebbf1D189F5b544bCC16f",
+  "sigDeployer": "0x74323c7A748C6C7622F5F5674fAedbC149D45972",
+  "feeManager": "0xA4EA1bDeE76dE6086f06F08C2710Cd406b86FA62",
+  "owner": "0x91611335B8A58000c7fbD077Efa67fF057e6e1C2",
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0x75faf114eafb1BDbe2F0316DF893fd58CE46AA4d",
+      "decimals": 6
+    }
+  ],
+  "sellerAcceptTime": "604800",
+  "factoryStartBlock": "338692570",
+  "txs": [
+    {
+      "nonce": 0,
+      "kind": "createx",
+      "label": "Erc6492Deployer (CreateX)",
+      "hash": "0x1cae19d032d493ea25cb53a56ac90433dd40c5d24e58450cd80efd7593826ba0",
+      "block": "338692217"
+    },
+    {
+      "nonce": 1,
+      "kind": "createx",
+      "label": "EscrowImplementationV2 = escrow version 2 (CreateX)",
+      "hash": "0x03456aa7afe916b94ef7084d896e1fa4b27579c6e2ae1231e9c6d61cbb70730c",
+      "block": "338692225"
+    },
+    {
+      "nonce": 2,
+      "kind": "create",
+      "label": "FeeManager(deployer, treasury 0x91611335B8A58000c7fbD077Efa67fF057e6e1C2)",
+      "hash": "0xf944711f455d3d5c354478fccfaae3300c82e0aff4616849e0a42039eeead395",
+      "block": "338692232"
+    },
+    {
+      "nonce": 3,
+      "kind": "call",
+      "label": "FeeManager.addWhitelistedToken(USDC: min 1000000, 100 bps, fee 500000–50000000)",
+      "hash": "0xde81240bb2374b99814d26a7aabf1dfa3b3c038d594987f6fbb40850fe440723",
+      "block": "338692237"
+    },
+    {
+      "nonce": 4,
+      "kind": "call",
+      "label": "FeeManager.transferOwnership(0x91611335B8A58000c7fbD077Efa67fF057e6e1C2)",
+      "hash": "0x483c84cccf6e43746ce24c1a4f53c3f2a058d3f97cb0ed1557331041fae44c25",
+      "block": "338692241"
+    },
+    {
+      "nonce": 5,
+      "kind": "create",
+      "label": "EscrowFactoryV2 implementation (SIG_DEPLOYER = Erc6492Deployer)",
+      "hash": "0x161959f5fd9917678fdace282cbcde6f021e0daf64de01dd5c6f33c28aab9ac8",
+      "block": "338692249"
+    },
+    {
+      "nonce": 6,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x3cb0bfe4f18738bf4c81433d3491d0118a65bb311b3dfb6df0db3c7970ddd29d",
+      "block": "338692255"
+    },
+    {
+      "nonce": 7,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xabb294fbef5525266052ee74c11f5d5c8c4dc9d51f176da73305f4b057386887",
+      "block": "338692260"
+    },
+    {
+      "nonce": 8,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xd8b22e252c2aab9b2e6370e1e049ac3319015504ba91bda5186c8fc92f968119",
+      "block": "338692265"
+    },
+    {
+      "nonce": 9,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x0dd7e05cca06bf0bbb1e91bf94fd91dc37c6448ed3df756ad3a157fbc733e149",
+      "block": "338692268"
+    },
+    {
+      "nonce": 10,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x41ec2fb8a0c3fca0108debc9af09a1bde665b29b0bcec9e1208cce42926f4f70",
+      "block": "338692459"
+    },
+    {
+      "nonce": 11,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x9215f5f99321427c48127517c97c96d85d6123092835fe171fc6975a78347b77",
+      "block": "338692464"
+    },
+    {
+      "nonce": 12,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xef9cc32c0c4a906ecd5f6d19ca1b889278fbc326b0cd67cf94bbf45797db0291",
+      "block": "338692468"
+    },
+    {
+      "nonce": 13,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xe927aa52a0e43bb6e7af7bb57e4db2a843af4e2a30b461e38481fbfcc87a84fe",
+      "block": "338692472"
+    },
+    {
+      "nonce": 14,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xe774f1ca2437a2bb0628174b9fbcc4fc5ad1535d436af2286406b7446625868a",
+      "block": "338692476"
+    },
+    {
+      "nonce": 15,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xa64ea7cbb779d9bc1c65cdc6b6c6362943dc56b967e14c747789e7c2381e38cc",
+      "block": "338692481"
+    },
+    {
+      "nonce": 16,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xd3f629afdb127db19ed9cc78b78634b80bc2694f379ce0659c33ec668d3c0b33",
+      "block": "338692486"
+    },
+    {
+      "nonce": 17,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x2c8b333d6fb73cf5b9512dabf9d66467512d58ec87bbae1e799648f713ca6e0a",
+      "block": "338692492"
+    },
+    {
+      "nonce": 18,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x8f02061d80fc92b4bbea81ae7e35c4ec9ccee962dca41c22d71bf08ece13e01d",
+      "block": "338692499"
+    },
+    {
+      "nonce": 19,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x9a35a4c73e9c2f539e1f003c325d3ffeab2fa0ecd4169ac6b916fdc99dd05eee",
+      "block": "338692504"
+    },
+    {
+      "nonce": 20,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x7e125ff661a6b3f383eb3ce56db5265d3e1909d3fdabcc737992534d57b28627",
+      "block": "338692508"
+    },
+    {
+      "nonce": 21,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x81c3f67744a6740c0a0534d1099da7281050f99c29f25ea25518d87e0bf120c7",
+      "block": "338692512"
+    },
+    {
+      "nonce": 22,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x708551f31014a313586389bd5a9c8c70dba0ca87e9f1d4b321a0b0127579c342",
+      "block": "338692515"
+    },
+    {
+      "nonce": 23,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xe7d5c34303b06794550ffa76e467bf54252ca41c6f2470c44b0df0050ce7a3bf",
+      "block": "338692519"
+    },
+    {
+      "nonce": 24,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xf3b1a673e4155d11a832e85eac7a91bcb57d2158402242e45caa711f1592f5e1",
+      "block": "338692523"
+    },
+    {
+      "nonce": 25,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x5c87e448b41370dc76c52976ea8ba95dfec628867cffacccbc7ac2b9acdc1712",
+      "block": "338692529"
+    },
+    {
+      "nonce": 26,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x6c6fd62d3b7daf86d77b022e50dca569a58c2ab57e70f82341eee41f8189444f",
+      "block": "338692534"
+    },
+    {
+      "nonce": 27,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xb73ec1273c3036a27741c5b6ca3f97ff3372dc4f71b339fff9fdedeca43e3a9d",
+      "block": "338692540"
+    },
+    {
+      "nonce": 28,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x9a1cd476c6344203589f59c8afe0c6ef785396fe90cb8d6c57fa78bb566f8e4b",
+      "block": "338692545"
+    },
+    {
+      "nonce": 29,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x9150ac222f9c9b955b54b2704ee40990a5132b1e73799c5fc33b8341ce137476",
+      "block": "338692550"
+    },
+    {
+      "nonce": 30,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x73ea191216e0b755833dedf28fbaebdbbe3358d9a9490f55d2f6ce5f0b28cce6",
+      "block": "338692554"
+    },
+    {
+      "nonce": 31,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0xfd8c9e734257dec7e5e877a3119af6d8ae8e07e80cce0465de4bdb1c474e93f9",
+      "block": "338692560"
+    },
+    {
+      "nonce": 32,
+      "kind": "filler",
+      "label": "empty transaction to itself (uses up a nonce)",
+      "hash": "0x37c3043a94fab0af961c94c9a3d244dd7ce4aa595abb35bdeaf863ce5b8414e7",
+      "block": "338692565"
+    },
+    {
+      "nonce": 33,
+      "kind": "proxy",
+      "label": "ERC1967Proxy(factory implementation, initializeFresh(FeeManager, owner 0x91611335B8A58000c7fbD077Efa67fF057e6e1C2, escrow v2, 7 days))",
+      "hash": "0x0dc896634b219336b106f5f78d72b4028d5f0a1773491ee3c9deb255588c7463",
+      "block": "338692570"
+    }
+  ]
+}

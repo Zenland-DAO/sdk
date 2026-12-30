@@ -1,0 +1,108 @@
+[
+  {
+    "name": "offer-private-base",
+    "factory": "0x5a3B1E00000000000000000000000000000FaC70",
+    "request": {
+      "kind": "offer",
+      "chainId": 8453,
+      "escrowAddress": "0x5e1c1d3A0F8b6d4E9C2a7b3F1d0e8c6A4B2D9F71",
+      "terms": "## What you get\n\n- A logo in 3 versions (full, mark only, one colour)\n- A one-page brand sheet: colours, fonts, spacing\n- Source files (Figma) and exports (SVG, PNG)\n\n## How\n\n1. Two rounds of changes are included.\n2. First drafts within **5 days** after payment, final files within 10 days.\n3. Delivery by a shared Figma link and a ZIP file.\n\nThe work is done when the buyer has the final files. Copyright passes to the buyer on release.",
+      "offer": {
+        "seller": "0x9A4f2CB8e1d7a3c6B5e0F4d2c8a1b7e3F6D9C012",
+        "buyer": "0x0000000000000000000000000000000000000000",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "1250000000",
+        "agent": "0x41bfbe4153F247C8629ab528b41b9Eb011773B2C",
+        "agentAssignmentFeeBps": "100",
+        "agentDisputeFeeBps": "500",
+        "buyerProtectionTime": "1209600",
+        "title": "Logo and brand kit for a coffee shop",
+        "salt": "0x3c1e5a7b9d2f4a6c8e0b1d3f5a7c9e1b2d4f6a8c0e2b4d6f8a1c3e5b7d9f0a2c",
+        "validUntil": "1799000000",
+        "version": "2",
+        "openMarket": false
+      }
+    },
+    "document": "{\"chainId\":\"8453\",\"escrow\":\"0x5e1c1d3A0F8b6d4E9C2a7b3F1d0e8c6A4B2D9F71\",\"factory\":\"0x5a3B1E00000000000000000000000000000FaC70\",\"kind\":\"offer\",\"offer\":{\"agent\":\"0x41bfbe4153F247C8629ab528b41b9Eb011773B2C\",\"agentAssignmentFeeBps\":\"100\",\"agentDisputeFeeBps\":\"500\",\"amount\":\"1250000000\",\"buyer\":\"0x0000000000000000000000000000000000000000\",\"buyerProtectionTime\":\"1209600\",\"openMarket\":false,\"salt\":\"0x3c1e5a7b9d2f4a6c8e0b1d3f5a7c9e1b2d4f6a8c0e2b4d6f8a1c3e5b7d9f0a2c\",\"seller\":\"0x9A4f2CB8e1d7a3c6B5e0F4d2c8a1b7e3F6D9C012\",\"title\":\"Logo and brand kit for a coffee shop\",\"token\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"validUntil\":\"1799000000\",\"version\":\"2\"},\"schema\":\"zenland.terms.v2\",\"terms\":\"## What you get\\n\\n- A logo in 3 versions (full, mark only, one colour)\\n- A one-page brand sheet: colours, fonts, spacing\\n- Source files (Figma) and exports (SVG, PNG)\\n\\n## How\\n\\n1. Two rounds of changes are included.\\n2. First drafts within **5 days** after payment, final files within 10 days.\\n3. Delivery by a shared Figma link and a ZIP file.\\n\\nThe work is done when the buyer has the final files. Copyright passes to the buyer on release.\"}",
+    "termsHash": "0xd85a2bfd094001c08c4bce70ceca86459d32375550ab872dbd0dac547b73c91a"
+  },
+  {
+    "name": "offer-market-arbitrum",
+    "factory": "0x5a3B1E00000000000000000000000000000FaC70",
+    "request": {
+      "kind": "offer",
+      "chainId": 42161,
+      "escrowAddress": "0x7b2E4d6f8A0c1e3B5D7F9a2c4E6B8d0F1a3C5E70",
+      "terms": "",
+      "offer": {
+        "seller": "0x2D8e6F0A1B3C5d7E9f1A3B5C7D9e1F3A5b7C9D04",
+        "buyer": "0x0000000000000000000000000000000000000000",
+        "token": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+        "amount": "80000000",
+        "agent": "0x0000000000000000000000000000000000000000",
+        "agentAssignmentFeeBps": "0",
+        "agentDisputeFeeBps": "0",
+        "buyerProtectionTime": "259200",
+        "title": "1-hour English conversation lesson on Zoom",
+        "salt": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "validUntil": "1798761600",
+        "version": "2",
+        "openMarket": true
+      }
+    },
+    "document": "{\"chainId\":\"42161\",\"escrow\":\"0x7b2E4d6f8A0c1e3B5D7F9a2c4E6B8d0F1a3C5E70\",\"factory\":\"0x5a3B1E00000000000000000000000000000FaC70\",\"kind\":\"offer\",\"offer\":{\"agent\":\"0x0000000000000000000000000000000000000000\",\"agentAssignmentFeeBps\":\"0\",\"agentDisputeFeeBps\":\"0\",\"amount\":\"80000000\",\"buyer\":\"0x0000000000000000000000000000000000000000\",\"buyerProtectionTime\":\"259200\",\"openMarket\":true,\"salt\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"seller\":\"0x2D8e6F0A1B3C5d7E9f1A3B5C7D9e1F3A5b7C9D04\",\"title\":\"1-hour English conversation lesson on Zoom\",\"token\":\"0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9\",\"validUntil\":\"1798761600\",\"version\":\"2\"},\"schema\":\"zenland.terms.v2\",\"terms\":\"\"}",
+    "termsHash": "0xea3e850a9c1e8270daa1f9d6cf17043350eb7ab15b380f97fa250631fc1e7ffb"
+  },
+  {
+    "name": "order-open-ethereum",
+    "factory": "0x5a3B1E00000000000000000000000000000FaC70",
+    "request": {
+      "kind": "order",
+      "chainId": 1,
+      "escrowAddress": "0x1f3A5c7E9b0D2f4A6c8e0b2D4f6a8c0E2b4d6F81",
+      "terms": "Translate a 20-page product manual from English to Spanish.\n\n- Keep the original layout (InDesign file provided)\n- Deliver within 7 days after you are picked\n- Native Spanish speakers only, please mention your experience when you apply",
+      "order": {
+        "buyer": "0x7Ee4568eF287FABD1dd3B9c40523Bb9C49BF1Ae9",
+        "seller": "0x0000000000000000000000000000000000000000",
+        "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "amount": "450000000",
+        "agent": "0x41bfbe4153F247C8629ab528b41b9Eb011773B2C",
+        "agentAssignmentFeeBps": "50",
+        "agentDisputeFeeBps": "300",
+        "buyerProtectionTime": "604800",
+        "title": "Translate a product manual EN → ES (20 pages)",
+        "salt": "0xa1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "version": "2",
+        "openMarket": true
+      }
+    },
+    "document": "{\"chainId\":\"1\",\"escrow\":\"0x1f3A5c7E9b0D2f4A6c8e0b2D4f6a8c0E2b4d6F81\",\"factory\":\"0x5a3B1E00000000000000000000000000000FaC70\",\"kind\":\"order\",\"order\":{\"agent\":\"0x41bfbe4153F247C8629ab528b41b9Eb011773B2C\",\"agentAssignmentFeeBps\":\"50\",\"agentDisputeFeeBps\":\"300\",\"amount\":\"450000000\",\"buyer\":\"0x7Ee4568eF287FABD1dd3B9c40523Bb9C49BF1Ae9\",\"buyerProtectionTime\":\"604800\",\"openMarket\":true,\"salt\":\"0xa1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90\",\"seller\":\"0x0000000000000000000000000000000000000000\",\"title\":\"Translate a product manual EN → ES (20 pages)\",\"token\":\"0xdAC17F958D2ee523a2206206994597C13D831ec7\",\"version\":\"2\"},\"schema\":\"zenland.terms.v2\",\"terms\":\"Translate a 20-page product manual from English to Spanish.\\n\\n- Keep the original layout (InDesign file provided)\\n- Deliver within 7 days after you are picked\\n- Native Spanish speakers only, please mention your experience when you apply\"}",
+    "termsHash": "0x7f0cbc6c9d9cc90c910a921f5f5ceefde997285f7ce01ba7945d88fcd03d4297"
+  },
+  {
+    "name": "order-named-polygon",
+    "factory": "0x5a3B1E00000000000000000000000000000FaC70",
+    "request": {
+      "kind": "order",
+      "chainId": 137,
+      "escrowAddress": "0x4c6e8A0B2d4F6A8C0E2b4d6F8a0c2E4B6d8f0a93",
+      "terms": "Fix the checkout bug described in issue #42 and deploy to staging. <b>Not</b> production.",
+      "order": {
+        "buyer": "0x7Ee4568eF287FABD1dd3B9c40523Bb9C49BF1Ae9",
+        "seller": "0x983332bB0b689Ed97907F658525d19F4D876D96c",
+        "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+        "amount": "300000000",
+        "agent": "0x0000000000000000000000000000000000000000",
+        "agentAssignmentFeeBps": "0",
+        "agentDisputeFeeBps": "0",
+        "buyerProtectionTime": "172800",
+        "title": "Checkout bug fix",
+        "salt": "0x5555555555555555555555555555555555555555555555555555555555555555",
+        "version": "2",
+        "openMarket": false
+      }
+    },
+    "document": "{\"chainId\":\"137\",\"escrow\":\"0x4c6e8A0B2d4F6A8C0E2b4d6F8a0c2E4B6d8f0a93\",\"factory\":\"0x5a3B1E00000000000000000000000000000FaC70\",\"kind\":\"order\",\"order\":{\"agent\":\"0x0000000000000000000000000000000000000000\",\"agentAssignmentFeeBps\":\"0\",\"agentDisputeFeeBps\":\"0\",\"amount\":\"300000000\",\"buyer\":\"0x7Ee4568eF287FABD1dd3B9c40523Bb9C49BF1Ae9\",\"buyerProtectionTime\":\"172800\",\"openMarket\":false,\"salt\":\"0x5555555555555555555555555555555555555555555555555555555555555555\",\"seller\":\"0x983332bB0b689Ed97907F658525d19F4D876D96c\",\"title\":\"Checkout bug fix\",\"token\":\"0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359\",\"version\":\"2\"},\"schema\":\"zenland.terms.v2\",\"terms\":\"Fix the checkout bug described in issue #42 and deploy to staging. <b>Not</b> production.\"}",
+    "termsHash": "0x0d41df9962891107be390b92278001df05c8dd8508045751e8f31ca90fae9a24"
+  }
+]

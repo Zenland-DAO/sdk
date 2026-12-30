@@ -1,7 +1,7 @@
 {
   "name": "@zenland/sdk",
-  "version": "0.3.0",
-  "description": "Official SDK for interacting with the Zenland escrow protocol indexer",
+  "version": "1.0.0",
+  "description": "Official SDK for the Zenland escrow protocol: reads offers, orders, the open market and escrows straight from the chain (Ethereum, Arbitrum, Base; Polygon to follow)",
   "license": "MIT",
   "author": "Zenland",
   "repository": {
@@ -14,7 +14,11 @@
     "web3",
     "ethereum",
     "sdk",
-    "graphql"
+    "graphql",
+    "arbitrum",
+    "base",
+    "polygon",
+    "rpc"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -42,17 +46,20 @@
       }
     }
   },
+  "sideEffects": false,
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "rm -rf dist && tsup",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "@tanstack/react-query": ">=5",
@@ -68,12 +75,18 @@
     }
   },
   "devDependencies": {
+    "@openzeppelin/merkle-tree": "^1.0.8",
     "@tanstack/react-query": "^5.90.20",
     "@types/node": "^20",
     "@types/react": "^19",
+    "ox": "^0.11.3",
     "react": "19.2.3",
     "tsup": "^8.5.0",
     "typescript": "^5",
-    "viem": "^2.44.4"
+    "viem": "^2.44.4",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "fflate": "0.8.4"
   }
 }

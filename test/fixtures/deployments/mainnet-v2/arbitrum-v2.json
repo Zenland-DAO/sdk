@@ -1,0 +1,34 @@
+{
+  "chain": "arbitrum",
+  "chainId": 42161,
+  "deployer": "0x3333333333333333333333333333333333333333",
+  "factory": "0x207b5d2C9E04D54BF027d1998b2efBB4Aa8ed18b",
+  "factoryImpl": "0xEd7f139B3E406d84089acC24F2399eAC68880266",
+  "escrowV2": "0x8433E303C566cB15EAf015a575b8d48278E93beb",
+  "sigDeployer": "0x6492000000000000000000000000000000006492",
+  "feeManager": "0x1111111111111111111111111111111111111111",
+  "owner": "0x2222222222222222222222222222222222222222",
+  "factoryStartBlock": "540000001",
+  "tokens": [
+    {
+      "symbol": "USDC",
+      "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "decimals": 6
+    },
+    {
+      "symbol": "USD₮0",
+      "address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "decimals": 6
+    }
+  ],
+  "sellerAcceptTime": "604800",
+  "txs": [
+    {
+      "nonce": 10,
+      "kind": "proxy",
+      "label": "ERC1967Proxy (factory)",
+      "hash": "0xabababababababababababababababababababababababababababababababab",
+      "block": "540000001"
+    }
+  ]
+}

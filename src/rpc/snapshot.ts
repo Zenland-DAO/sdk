@@ -12,7 +12,11 @@ export interface ChainSnapshot {
   chainId: number;
   /** Deployment the state was built from (lowercase factory + start block) */
   escrowFactory: string;
+  /** Lowercase v1 factory whose deals the state also holds (Ethereum under Z19); absent = none */
+  escrowFactoryV1?: string;
   startBlock: bigint;
+  /** Lowercase AgentRegistryV2 whose events the state holds (null = none) */
+  agentRegistryV2: string | null;
   /** Last block included in the state */
   block: bigint;
   knownEscrows: string[];
@@ -41,9 +45,17 @@ export function encodeSnapshot(snapshot: ChainSnapshot): string {
         escrows: [...state.escrows.values()],
         agents: [...state.agents.values()],
         agentCases: [...state.agentCases.values()],
+        offers: [...state.offers.values()],
+        applications: [...state.applications.values()],
       },
     },
-    (_key, value) => (typeof value === "bigint" ? { [BIGINT_TAG]: value.toString() } : value),
+    // Read the raw value from `this`: apps often patch BigInt.prototype.toJSON
+    // (WalletConnect needs it), which turns bigints into plain strings before
+    // the replacer sees them, and decodeSnapshot would then reject the result.
+    function (this: Record<string, unknown>, key, value) {
+      const raw = this[key];
+      return typeof raw === "bigint" ? { [BIGINT_TAG]: raw.toString() } : value;
+    },
   );
 }
 
@@ -66,6 +78,8 @@ export function decodeSnapshot(raw: string): ChainSnapshot | null {
         escrows: byId(state.escrows),
         agents: byId(state.agents),
         agentCases: byId(state.agentCases),
+        offers: byId(state.offers),
+        applications: byId(state.applications),
       },
     };
   } catch {

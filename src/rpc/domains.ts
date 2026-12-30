@@ -70,7 +70,7 @@ function paginate<T>(rows: T[], limit: number, offset: number): { items: T[]; to
  * Sync all chains. A chain that fails to sync falls back to its last known
  * state; if it was never synced the error is surfaced to the caller.
  */
-async function loadStates(syncers: ChainSync[]): Promise<ChainState[]> {
+export async function loadStates(syncers: ChainSync[]): Promise<ChainState[]> {
   const results = await Promise.allSettled(syncers.map((s) => s.sync()));
   return results.map((result, i) => {
     if (result.status === "fulfilled") return result.value;
