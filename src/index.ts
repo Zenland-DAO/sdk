@@ -99,5 +99,5 @@ export { ZenlandGraphQLError, ZenlandRequestError } from "./request";
 // v2: offers, orders, chains, the agent coverage rule (contract spec: docs/v2-spec.md in Zenland-DAO/core)
 export * from "./v2";
 
-// Partner program: not live on any mainnet; addresses and terms may still change
+// Partner program: codes in deals, payouts, a partner's earnings (spec: docs/partners-spec.md in Zenland-DAO/core)
 export * from "./partners";

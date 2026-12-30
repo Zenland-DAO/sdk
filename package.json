@@ -1,6 +1,6 @@
 {
   "name": "@zenland/sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Official SDK for the Zenland escrow protocol: reads offers, orders, the open market and escrows straight from the chain (Ethereum, Arbitrum, Base; Polygon to follow)",
   "license": "MIT",
   "author": "Zenland",

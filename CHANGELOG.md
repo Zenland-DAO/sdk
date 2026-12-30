@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 (2026-12-30)
+
+The partner program is live on Ethereum, Arbitrum and Base (Polygon to follow).
+
+### Added
+
+- Mainnet addresses and first blocks: `PARTNER_CODES.mainnet` (Base, the address 1.0.0 already carried),
+  `PARTNER_PAYOUTS` for Ethereum, Arbitrum and Base, and `PARTNER_DEPLOY_BLOCKS` for all of them. Polygon's payout
+  contract stays `null` until Zenland's v2 contracts are there.
+
+### Changed
+
+- The partner helpers are stable now. No function or type changed since 1.0.0.
+
 ## 1.0.0 (2026-12-30)
 
 Zenland v2, live on Ethereum, Arbitrum and Base (Polygon to follow): seller offers, buyer orders and an open market.
@@ -23,7 +37,7 @@ The SDK reads the chain directly (`createZenlandClient({ rpc: … })`).
 - `ZenlandDeployment.escrowFactoryV1` lets one chain show the deals of a v1 factory next to its v2 one (Ethereum);
   `buildDeployments` builds the deployment table.
 - `STATE_VERSION`: the snapshot format (now 9). Snapshots saved by older versions are dropped and synced again.
-- **Partner program helpers, not live on any mainnet; addresses and terms may still change:** `partnerSuffix` (ERC-8021
+- **Partner program helpers** (the contracts went live with 1.1.0): `partnerSuffix` (ERC-8021
   bytes to append to a paying call), `partnerCodeOfDeal` (the code a deal's transaction carries), reads of `PartnerCodes`
   and `PartnerPayouts`, the monthly cycle, and a partner's deals and estimated earnings (`findPartnerDeals`,
   `summarizePartner`).
