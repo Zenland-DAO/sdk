@@ -1,4 +1,4 @@
-/** Reading a payout tree file (core/docs/partners-spec.md §6.2), checked against @openzeppelin/merkle-tree. */
+/** Reading a payout tree file, checked against @openzeppelin/merkle-tree. */
 import { describe, expect, it } from "vitest";
 import { StandardMerkleTree } from "@openzeppelin/merkle-tree";
 import type { Address, Hex } from "viem";

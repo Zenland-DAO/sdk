@@ -1,7 +1,7 @@
 /**
- * `client.v2` on two local chains, as zen.land will use it on Ethereum + an L2: the registry lives on chain A only
- * (Z11), deals happen on both, and the MAV rule counts the agent's open deals on both. The same deployer order gives
- * the factory the same address on both chains, as in production (spec §10), so the same seller + salt gives the same
+ * `client.v2` on two local chains, as zen.land will use it on Ethereum + an L2: the registry lives on chain A only,
+ * deals happen on both, and the MAV rule counts the agent's open deals on both. The same deployer order gives
+ * the factory the same address on both chains, as in production, so the same seller + salt gives the same
  * escrow address on both: lookups must take the chain into account.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -178,7 +178,7 @@ describe("client.v2", () => {
     expect(await client.v2!.offer(listedHash)).toMatchObject({ chainId: A, publishedAt: expect.any(BigInt) });
   });
 
-  it("offersAt finds a published offer by the escrow it would create (short links, Z20 b)", async () => {
+  it("offersAt finds a published offer by the escrow it would create (short links)", async () => {
     expect((await client.v2!.offersAt(listedEscrow)).map((o) => [o.chainId, o.id])).toEqual([[A, listedHash]]);
     expect(await client.v2!.offersAt(listedEscrow, B)).toEqual([]);
     expect(await client.v2!.offersAt(twin)).toEqual([]); // paid privately, never published
@@ -195,7 +195,7 @@ describe("client.v2", () => {
     const deals = await client.v2!.agentDeals(a.accounts.agent.address);
     expect(deals.map((d) => [d.chainId, d.amount]).sort()).toEqual([[A, usd("300")], [B, usd("150")], [B, usd("200")]].sort());
 
-    // The two accepted offers (300 on A, 150 on B) count; the open order on B (200, no seller yet) doesn't (A-11).
+    // The two accepted offers (300 on A, 150 on B) count; the open order on B (200, no seller yet) doesn't.
     const big = await client.v2!.agentCoverage({ agent: a.accounts.agent.address, deal: { chainId: B, amount: usd("600"), decimals: 6 } });
     expect(big).toMatchObject({ covers: false, problem: "INSUFFICIENT_MAV", committedWad: wad("450"), coveredWad: wad("550") });
     const fits = await client.v2!.agentCoverage({ agent: a.accounts.agent.address, deal: { chainId: B, amount: usd("550"), decimals: 6 } });
@@ -220,7 +220,7 @@ describe("client.v2", () => {
     expect((await client.v2!.marketOffers())[0].offer.title).toBe("Listed on A");
   });
 
-  it("no registry configured (before launch) = no registered agents; a registry on an unconfigured chain is an error", async () => {
+  it("no registry configured = no registered agents; a registry on an unconfigured chain is an error", async () => {
     const none = rpcClient({ agentRegistry: null });
     expect(await none.v2!.agents()).toEqual([]);
     expect((await none.v2!.agentCoverage({ agent: a.accounts.agent.address, deal: { chainId: A, amount: 1n, decimals: 6 } })).problem).toBe("NOT_REGISTERED");

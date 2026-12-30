@@ -25,7 +25,7 @@ export type { ZenlandRpcStorage } from "./rpc/snapshot";
 export type { ZenlandV2Domain, ZenlandV2RegistryConfig } from "./rpc/v2Domain";
 export { ZENLAND_DEPLOYMENTS, buildDeployments } from "./rpc/deployments";
 export type { ZenlandDeployment } from "./rpc/deployments";
-/** Snapshot format version: a snapshot route and its readers (zen.land, agents.zen.land) must run the same one. */
+/** `STATE_VERSION` is the snapshot format: a server that serves snapshots and the clients that read them must run the same one. */
 export { ESCROW_STATE_NAMES, STATE_VERSION, MAX_OFFER_SIGNATURES, MAX_LOCKED_TEXTS, offerStatusOf } from "./rpc/store";
 export type {
   ChainState,
@@ -96,7 +96,7 @@ export type {
 // Errors
 export { ZenlandGraphQLError, ZenlandRequestError } from "./request";
 
-// v2: offers, orders, chains, the agent coverage rule (docs/v2-spec.md in Zenland-DAO/core)
+// v2: offers, orders, chains, the agent coverage rule (contract spec: docs/v2-spec.md in Zenland-DAO/core)
 export * from "./v2";
 
 // Partner program: not live on any mainnet; addresses and terms may still change

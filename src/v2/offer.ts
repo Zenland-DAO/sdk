@@ -1,18 +1,18 @@
 /**
- * Seller offers and buyer orders, off-chain side (core/docs/v2-spec.md §2, §3, §4).
+ * Seller offers and buyer orders, off-chain side (contract spec: docs/v2-spec.md in Zenland-DAO/core).
  *
  * Invariants (each has a test in test/v2/offer.test.ts against vectors recorded from core's contracts):
  * - `hashOffer` here == the factory's `hashOffer(offer)`: EIP-712 with domain ("Zenland", "2", chainId, factory).
- *   The chain id and factory are in the digest, so a signature for one chain can't be used on another (R7).
+ *   The chain id and factory are in the digest, so a signature for one chain can't be used on another.
  * - `finalSalt` == the factory's `finalSaltFor(role, salt, creator)` = keccak256(abi.encode(role, salt, creator)).
  * - `predictEscrowAddress` == the factory's `predictEscrow(role, salt, creator, version)` for the same implementation.
- * - `checkOfferTerms` refuses everything `acceptOffer` refuses on terms alone (spec §3.5 checks 1–4, minus the
- *   token whitelist and minimum, which only the chain's FeeManager knows): a link that fails it can never be paid.
- * - The SDK never builds a smart wallet's signature wrapping (Kernel, spec §3.3): the wallet's `signTypedData` returns
+ * - `checkOfferTerms` refuses everything `acceptOffer` refuses on terms alone (except the token whitelist and minimum,
+ *   which only the chain's FeeManager knows): a link that fails it can never be paid.
+ * - The SDK never builds a smart wallet's signature wrapping (e.g. Kernel's): the wallet's `signTypedData` returns
  *   the bytes, and `verifyOfferSignature` accepts EOA, ERC-1271 and ERC-6492 (undeployed wallet) signatures.
- * - `verifyOfferSignature` decides as the factory's `_signatureValid` (spec §3.3, D17): nothing above
- *   `MAX_SIGNATURE_BYTES`; outside a 6492 envelope the seller's key first (so an EIP-7702 account's plain signature
- *   counts whatever its delegate does), then ERC-1271.
+ * - `verifyOfferSignature` decides as the factory's `_signatureValid`: nothing above `MAX_SIGNATURE_BYTES`; outside a
+ *   6492 envelope the seller's key first (so an EIP-7702 account's plain signature counts whatever its delegate does),
+ *   then ERC-1271.
  * - The ERC-6492 helper (`isSigDeployer`) is never a party: `checkOfferTerms` / `checkOrderTerms` say PARTY_IS_HELPER.
  */
 
@@ -51,12 +51,12 @@ export const ROLE_ORDER: Hex = keccak256(toHex("zenland.v2.order"));
 export const MAX_TITLE_BYTES = 120;
 export const MAX_AGENT_FEE_BPS = 1000n;
 export const MIN_BUYER_PROTECTION_TIME = 86_400n;
-/** `MAX_BUYER_PROTECTION_TIME` (D18): 365 days; in an order the buyer writes it and the seller can't claim before. */
+/** `MAX_BUYER_PROTECTION_TIME`: 365 days; in an order the buyer writes it and the seller can't claim before. */
 export const MAX_BUYER_PROTECTION_TIME = 365n * 86_400n;
-/** `MAX_SIGNATURE_LENGTH`: longer offer signatures are refused (D17). A NYKNYC 6492 signature is 1.6–2.4 KB. */
+/** `MAX_SIGNATURE_LENGTH`: longer offer signatures are refused. A NYKNYC 6492 signature is 1.6–2.4 KB. */
 export const MAX_SIGNATURE_BYTES = 8192;
 
-/** Exactly the Solidity `Offer` struct (spec §3.1). Field order matters: it is the EIP-712 type. */
+/** Exactly the Solidity `Offer` struct. Field order matters: it is the EIP-712 type. */
 export interface Offer {
   seller: Address;
   /** zeroAddress = whoever has the link, or anyone on the open market */
@@ -70,7 +70,7 @@ export interface Offer {
   agentDisputeFeeBps: bigint;
   buyerProtectionTime: bigint;
   termsHash: Hex;
-  /** ≤ 120 bytes UTF-8, signed (D13) */
+  /** ≤ 120 bytes UTF-8, signed */
   title: string;
   salt: Hex;
   /** Unix seconds; accept reverts after it */
@@ -79,7 +79,7 @@ export interface Offer {
   openMarket: boolean;
 }
 
-/** Exactly the Solidity `OrderParams` struct (spec §4.1). */
+/** Exactly the Solidity `OrderParams` struct. */
 export interface OrderParams {
   salt: Hex;
   /** zeroAddress = open order (sellers apply) */
@@ -98,7 +98,7 @@ export interface OrderParams {
   openMarket: boolean;
 }
 
-/** The EIP-712 `Offer` type, field for field as the spec's type string (typehash 0xca40d6be…c9b3). */
+/** The EIP-712 `Offer` type, field for field as the contract's type string (typehash 0xca40d6be…c9b3). */
 export const OFFER_TYPES = {
   Offer: [
     { name: "seller", type: "address" },
@@ -162,8 +162,8 @@ export function predictCloneAddress(implementation: Address, salt: Hex, deployer
 
 /**
  * The escrow address an offer (creator = seller) or order (creator = buyer) gets, on any chain where `factory` has
- * `implementation` registered for the offer's version. The same inputs give the same address on every chain
- * (spec §2), so always show the chain next to it.
+ * `implementation` registered for the offer's version. The same inputs give the same address on every chain, so always
+ * show the chain next to it.
  */
 export function predictEscrowAddress(args: {
   factory: Address;
@@ -213,8 +213,8 @@ function same(a: string, b: string): boolean {
 }
 
 /**
- * Off-chain mirror of the factory's term checks for an offer (spec §3.5 checks 1–4). Empty array = acceptable as far
- * as the SDK can tell; the token whitelist and minimum amount still come from the chain (`quoteOffer`).
+ * Off-chain mirror of the factory's term checks for an offer. Empty array = acceptable as far as the SDK can tell; the
+ * token whitelist and minimum amount still come from the chain (`quoteOffer`).
  *
  * Doesn't check who the offer is for: when `offer.buyer` is set, only that wallet can accept it.
  *
@@ -238,7 +238,7 @@ export function checkOfferTerms(offer: Offer, opts: { now: bigint; taker?: Addre
   return problems;
 }
 
-/** Off-chain mirror of `createOrder`'s term checks (spec §4.1), for the buyer who will send it. */
+/** Off-chain mirror of `createOrder`'s term checks, for the buyer who will send it. */
 export function checkOrderTerms(order: OrderParams, buyer: Address): TermsProblem[] {
   const problems: TermsProblem[] = [];
   if (order.amount <= 0n) problems.push("AMOUNT_IS_ZERO");
@@ -273,7 +273,7 @@ function checkSharedTerms(t: {
   return problems;
 }
 
-/** `offerStatus(seller, offerHash)` in the factory (spec §3.2). */
+/** `offerStatus(seller, offerHash)` in the factory. */
 export type OfferStatus = "NONE" | "APPROVED" | "REVOKED";
 const OFFER_STATUS: readonly OfferStatus[] = ["NONE", "APPROVED", "REVOKED"];
 
@@ -284,7 +284,7 @@ const erc1271Abi = parseAbi(["function isValidSignature(bytes32 hash, bytes sign
 
 /**
  * What OpenZeppelin 5's `ECDSA.tryRecover(hash, bytes)` takes: exactly 65 bytes, `s ≤ n/2`, `v ∈ {27, 28}`. viem's
- * recoverAddress also takes the high-s twin, `v` 0/1 and the 64-byte form; the factory doesn't (audit A-17).
+ * recoverAddress also takes the high-s twin, `v` 0/1 and the 64-byte form; the factory doesn't.
  */
 function factoryTakesEcdsa(signature: Hex): boolean {
   if (size(signature) !== 65) return false;
@@ -296,9 +296,9 @@ function factoryTakesEcdsa(signature: Hex): boolean {
 const ERC1271_MAGIC_WORD = `${ERC1271_MAGIC}${"0".repeat(56)}` as Hex;
 
 /**
- * ERC-1271 as OpenZeppelin's `SignatureChecker.isValidERC1271SignatureNow` decides it (audit A-22): the raw answer
- * must be at least 32 bytes and its first word exactly `0x1626ba7e00…00`. A `bytes4` decode would also take
- * `0x1626ba7e` followed by other bytes, which the factory refuses.
+ * ERC-1271 as OpenZeppelin's `SignatureChecker.isValidERC1271SignatureNow` decides it: the raw answer must be at least
+ * 32 bytes and its first word exactly `0x1626ba7e00…00`. A `bytes4` decode would also take `0x1626ba7e` followed by
+ * other bytes, which the factory refuses.
  */
 async function erc1271Valid(client: Client, seller: Address, hash: Hex, signature: Hex): Promise<boolean> {
   try {
@@ -320,14 +320,14 @@ async function hasCode(client: Client, address: Address): Promise<boolean> {
 
 /**
  * Whether the seller's signature is valid for this offer on this chain, decided exactly as the factory's
- * `_requireAuthorised` + `_signatureValid` (spec §3.3, D17):
+ * `_requireAuthorised` + `_signatureValid`:
  * - an ERC-6492 signature, seller without code: the envelope's deploy is simulated in an `eth_call` (nothing is sent),
  *   then ERC-1271 (viem's validator), as `acceptOffer` deploys the wallet first;
  * - an ERC-6492 signature, seller with code: ERC-1271 on the envelope's inner signature alone. The envelope's call is
- *   never run (viem's validator would run it and ask again, which the factory doesn't: audit A-22);
+ *   never run (viem's validator would run it and ask again, which the factory doesn't);
  * - otherwise the seller's own key (EOA or an EIP-7702 account), then the ERC-1271 of a seller that has code.
- * Anything the factory refuses is false here too, so zen.land never shows Pay for a link that can't pay (audit A-17,
- * A-22). `client` must be connected to the offer's chain.
+ * Anything the factory refuses is false here too, so zen.land never shows Pay for a link that can't pay.
+ * `client` must be connected to the offer's chain.
  */
 export async function verifyOfferSignature(
   client: Client,
@@ -371,14 +371,14 @@ export interface OfferAuthorisation {
   offerHash: Hex;
   status: OfferStatus;
   signatureValid: boolean;
-  /** What `acceptOffer` will decide (spec §3.3): revoked → no; approved on-chain → yes; else the signature. */
+  /** What `acceptOffer` will decide: revoked → no; approved on-chain → yes; else the signature. */
   authorised: boolean;
 }
 
 /**
- * The factory's `_isAuthorised` (spec §3.3), evaluated off-chain: reads `offerStatus` from the factory, then checks
- * the signature. Unlike the factory's `quoteOffer`, an undeployed wallet's 6492 signature counts as authorised,
- * because `acceptOffer` deploys the wallet first.
+ * The factory's `_isAuthorised`, evaluated off-chain: reads `offerStatus` from the factory, then checks the signature.
+ * Unlike the factory's `quoteOffer`, an undeployed wallet's 6492 signature counts as authorised, because `acceptOffer`
+ * deploys the wallet first.
  */
 export async function checkOfferAuthorisation(
   client: Client,
@@ -401,7 +401,7 @@ export async function checkOfferAuthorisation(
 
 /**
  * The first of a listing's published signatures (`OfferRow.signatures`, shortest first) that still authorises the
- * offer, as `acceptOffer` will decide (`checkOfferAuthorisation`); null when none does. Audit AU9-N5: a signature
+ * offer, as `acceptOffer` will decide (`checkOfferAuthorisation`); null when none does. Why more than one: a signature
  * that verified at publish time can stop verifying (an EIP-7702 seller changes delegate, a 1271 wallet changes
  * owner) while a longer one the seller also published still works.
  */

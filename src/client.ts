@@ -59,9 +59,10 @@ export interface ZenlandRpcConfig {
    */
   staleWhileRevalidate?: boolean;
   /**
-   * AgentRegistryV2 read by `client.v2` (agents, MAV rule). Default: the Ethereum registry from `V2_AGENT_REGISTRY`
-   * through the chain 1 entry's rpcUrl. Without a chain 1 entry (or with null) there is no registry to read, which looks
-   * like "no registered agents": add chain 1, or pass the registry with its own rpcUrl, before relying on agents.
+   * AgentRegistryV2 read by `client.v2` for the agents and the MAV rule (an agent's stake must cover its deals; MAV =
+   * the maximum value of deals it can cover). Default: the Ethereum registry from `V2_AGENT_REGISTRY` through the chain
+   * 1 entry's rpcUrl. Without a chain 1 entry (or with null) there is no registry to read, which looks like "no
+   * registered agents": add chain 1, or pass the registry with its own rpcUrl, before relying on agents.
    */
   agentRegistry?: ZenlandV2RegistryConfig | null;
   /** Token decimals for the MAV rule on chains outside the v2 config (default: `V2_CHAINS` tokens) */

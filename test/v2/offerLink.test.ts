@@ -90,7 +90,7 @@ describe("offer links", () => {
     expect(() => decodeOfferLink(toB64(concat3(deflateSync(packed, { level: 9 }))))).toThrow();
   });
 
-  it("format 2 links made before 2026-12-19 still open, unchanged", () => {
+  it("older format 2 links still open, unchanged", () => {
     const old = encodeOfferLinkV2({ chainId: 11155111, offer, signature, terms });
     expect(old.startsWith("AAAA")).toBe(true);
     expect(decodeOfferLink(old)).toEqual({ chainId: 11155111, offer, signature, terms });
@@ -120,7 +120,7 @@ describe("offer links", () => {
 const VECTOR = "A1v-dgVrwczKgqMSQnesGHlqGbfy8YrfqTzBgAWs77iQ-rym55DyZPWjbzcvMVLrizBseDqr3Mbl7N1tKxl-aUfEXpr5wFbol9PkPSlrmBpe8n9Su5OxqVhoFrfsv5Dyx64vn9Zs2FTjtM8_453Zquvaq_tVffLT8xUS81IUkopAZHZmicKjhikKxgrJ-XnJqQUlxQqP5kxeEGfsGCxSV_r5i5jw7EDOi-Jztua_z_I77eOzZ9Lyw9UFDUuW32JjYnBcTSlwUFZWcEnNySxLLUpMykkt5uLSBTolB-RGmHuAIlpaRlpaCkX5pXkpxQr5aQrJGYl56alglwIA";
 
 /**
- * The shape of an undeployed Kernel wallet's ERC-6492 signature as NYKNYC makes it (spec §3.3): abi.encode(factory,
+ * The shape of an undeployed Kernel wallet's ERC-6492 signature as NYKNYC makes it: abi.encode(factory,
  * createAccount calldata, 0x00 ‖ abi.encode(WebAuthn fields)) ‖ magic. Keys, hashes and r/s are random-looking bytes
  * (they don't compress); the padding and clientDataJSON are what a real one carries.
  */

@@ -1,14 +1,14 @@
 /**
- * `client.v2` (RPC mode only): the v2 reads zen.land and the agents site need, over every configured chain.
+ * `client.v2` (RPC mode only): the v2 reads an interface like zen.land needs, over every configured chain.
  *
  * - Rows come back as the store keeps them (bigints, lowercase addresses), copied so callers can't change the
  *   synced state. The GraphQL-shaped domains (`client.escrows` …) keep serialising v1-style; this one doesn't.
- * - Agents come from AgentRegistryV2 on Ethereum (Z11), read live through view calls (`getAgentList` + one
- *   multicall), cached for `minSyncIntervalMs`. No registry configured (before launch) = no registered agents.
+ * - Agents come from AgentRegistryV2 on Ethereum, read live through view calls (`getAgentList` + one
+ *   multicall), cached for `minSyncIntervalMs`. No registry configured = no registered agents.
  * - `agentHistory` is the agent's AgentRegistryV2 events (registered, slashed, frozen, leaving, withdrawn) from the
  *   registry chain's sync, so it arrives with the snapshot like deals do; [] when no registry is configured.
- * - `agentCoverage` is the MAV rule (src/v2/mav.ts) with the agent's open deals from ALL configured chains, so
- *   configure every chain zen.land serves or the rule under-counts.
+ * - `agentCoverage` is the MAV rule (src/v2/mav.ts; MAV = the maximum value of deals an agent's stake can cover) with
+ *   the agent's open deals from ALL configured chains, so configure every chain Zenland is on or the rule under-counts.
  */
 
 import { createPublicClient, http, type Address, type PublicClient } from "viem";
@@ -32,14 +32,14 @@ export interface ZenlandV2RegistryConfig {
 export interface ZenlandV2Domain {
   /**
    * An escrow (v1 or v2) by address; first configured chain that has it, or only `chainId`. Pass `chainId` when you
-   * know it: the same creator and salt give the same escrow address on every chain (spec §2).
+   * know it: the same creator and salt give the same escrow address on every chain.
    */
   escrow(address: string, chainId?: number): Promise<EscrowRow | null>;
   /** A seller offer the chain has seen (published, approved, revoked or accepted) */
   offer(offerHash: string, chainId?: number): Promise<OfferRow | null>;
   /**
    * Published offers (listed or not) that would create this escrow, oldest first, on the first configured chain that
-   * has any (or only `chainId`): what a short link `/d/<escrow>` opens before it is paid (Z20 b). Not filtered for
+   * has any (or only `chainId`): what a short link `/d/<escrow>` opens before it is paid. Not filtered for
    * revoked, expired or taken; check those before Pay. [] when none.
    */
   offersAt(escrow: string, chainId?: number): Promise<(ListedOffer & { chainId: number })[]>;
@@ -62,13 +62,13 @@ export interface ZenlandV2Domain {
   agentDeals(address: string): Promise<AgentOpenDeal[]>;
   /** The agent's AgentRegistryV2 events, newest first (registry chain only) */
   agentHistory(address: string): Promise<AgentHistoryRow[]>;
-  /** The MAV rule for this agent and deal, with the agent's open deals on every configured chain */
+  /** Whether the agent's stake covers this deal (the MAV rule), with the agent's open deals on every configured chain */
   agentCoverage(args: { agent: string; deal: DealAmount }): Promise<AgentCoverage>;
 }
 
 export interface ZenlandV2DomainConfig {
   registry: ZenlandV2RegistryConfig | null;
-  /** Decimals of a token on a chain; default: the v2 chain config (Z10) */
+  /** Decimals of a token on a chain; default: the v2 chain config */
   tokenDecimals?: (chainId: number, token: string) => number | undefined;
   /** How long the registry's agent list is cached (ms) */
   cacheMs: number;

@@ -1,8 +1,8 @@
 /**
- * Launch fill-in (scripts/fill-deployments.ts): core's deployment records → src/v2/chains.ts. The fixtures in
+ * scripts/fill-deployments.ts: core's deployment records → src/v2/chains.ts. The fixtures in
  * test/fixtures/deployments/mainnet-v2 are core's `deploymentRecord` shape with made-up blocks, deployer, owner and 6492 helper,
- * the factory at the made-up deployer's nonce 10 (Z19: a fresh proxy on Ethereum too); Polygon has no file (it follows
- * a week later), so it must stay as it is.
+ * the factory at the made-up deployer's nonce 10 (a new proxy on Ethereum too); Polygon has no file (it is
+ * deployed later), so it must stay as it is.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -14,7 +14,7 @@ import { V1_FACTORY, V2_AGENT_REGISTRY, V2_CHAINS, V2_FACTORY, V2_SIG_DEPLOYER, 
 import { ZENLAND_DEPLOYMENTS, buildDeployments } from "../../src/rpc/deployments";
 import { V2_TESTNET_AGENT_REGISTRY, V2_TESTNET_CHAINS, V2_TESTNET_FACTORY } from "../../src/v2/testnets";
 
-/** chains.ts as it is: filled in with the real launch (2026-12-30). */
+/** chains.ts as it is: filled in with the real mainnet deployments. */
 const LIVE = readFileSync(new URL("../../src/v2/chains.ts", import.meta.url), "utf8");
 /** chains.ts as it was before the launch: every filled value back to null, so the fill can be run on it. */
 const SOURCE = LIVE.replace(/(export const (?:V2_FACTORY|V2_SIG_DEPLOYER): Address \| null = )[^;]+;[^\n]*/g, "$1null;")
@@ -34,7 +34,7 @@ const FRESH_FACTORY = "0x207b5d2C9E04D54BF027d1998b2efBB4Aa8ed18b";
 const FRESH_SIG = "0x6492000000000000000000000000000000006492";
 
 describe("fill-deployments", () => {
-  it("live since 2026-12-30: the real addresses on Ethereum, Arbitrum and Base; Polygon isn't deployed", () => {
+  it("the real addresses on Ethereum, Arbitrum and Base; Polygon isn't deployed", () => {
     expect(V2_FACTORY).toBe("0xF6b204a9C178e1B1f4F8CA474c4942b657AEFc3F");
     expect(V2_SIG_DEPLOYER).toBe("0x888866b5877353898EBdbb1b29F2260Fa2D3101f");
     expect(V2_AGENT_REGISTRY).toEqual({ chainId: 1, address: "0xF771dea07993d55AEAcD9bB9889a1F6C680F6b70", startBlock: 26741936n });
@@ -50,7 +50,7 @@ describe("fill-deployments", () => {
     expect(ZENLAND_DEPLOYMENTS[137]).toBeUndefined();
   });
 
-  it("fills the factory and 6492 helper once, escrow v2, every chain's proxy block (Ethereum too, Z19) and the registry; leaves Polygon", async () => {
+  it("fills the factory and 6492 helper once, escrow v2, every chain's proxy block (Ethereum too) and the registry; leaves Polygon", async () => {
     const out = await load(fillChains(SOURCE, records()));
     const escrow = "0x8433E303C566cB15EAf015a575b8d48278E93beb";
     expect(out.V2_FACTORY).toBe(FRESH_FACTORY);
@@ -90,7 +90,7 @@ describe("fill-deployments", () => {
     expect(() => fillChains(once, { base: { ...r.base!, sigDeployer: "0x" + "56".repeat(20) } })).toThrow(/V2_SIG_DEPLOYER/);
   });
 
-  it("is idempotent, and Polygon's file a week later only adds Polygon", async () => {
+  it("is idempotent, and Polygon's file, added later, only adds Polygon", async () => {
     const once = fillChains(SOURCE, records());
     expect(fillChains(once, records())).toBe(once);
     const polygon: DeploymentRecord = {
@@ -113,12 +113,12 @@ describe("fill-deployments", () => {
     const r = records();
     const bad: [string, Partial<Record<string, DeploymentRecord>>, RegExp][] = [
       ["factories differ", { ...r, arbitrum: { ...r.arbitrum!, factory: "0x" + "12".repeat(20) } }, /one address on every chain/],
-      ["the v1 factory (Z19)", { ethereum: { ...r.ethereum!, factory: V1_FACTORY.address } }, /V1_FACTORY/],
+      ["the v1 factory", { ethereum: { ...r.ethereum!, factory: V1_FACTORY.address } }, /V1_FACTORY/],
       ["6492 helpers differ", { ...r, base: { ...r.base!, sigDeployer: "0x" + "56".repeat(20) } }, /V2_SIG_DEPLOYER/],
       ["no Ethereum proxy block", { ethereum: { ...r.ethereum!, factoryStartBlock: undefined } }, /factoryStartBlock/],
       ["escrow v2 differs", { ...r, base: { ...r.base!, escrowV2: "0x" + "34".repeat(20) } }, /one address on every chain/],
-      ["token not in the SDK (A-26)", { base: { ...r.base!, tokens: [...r.base!.tokens, { symbol: "USDT", address: "0x" + "78".repeat(20), decimals: 6 }] } }, /A-26/],
-      ["other decimals", { base: { ...r.base!, tokens: [{ ...r.base!.tokens[0], decimals: 18 }] } }, /A-26/],
+      ["token not in the SDK", { base: { ...r.base!, tokens: [...r.base!.tokens, { symbol: "USDT", address: "0x" + "78".repeat(20), decimals: 6 }] } }, /FeeManager tokens/],
+      ["other decimals", { base: { ...r.base!, tokens: [{ ...r.base!.tokens[0], decimals: 18 }] } }, /FeeManager tokens/],
       ["other accept time", { arbitrum: { ...r.arbitrum!, sellerAcceptTime: "3600" } }, /sellerAcceptTime/],
       ["chain id mix-up", { base: { ...r.base!, chainId: 42161 } }, /chainId/],
       ["no proxy block", { base: { ...r.base!, factoryStartBlock: undefined } }, /factoryStartBlock/],
@@ -133,11 +133,11 @@ describe("fill-deployments", () => {
   });
 });
 
-describe("fill-deployments --testnet (v2-plan T2c, test DAO 3)", () => {
+describe("fill-deployments --testnet", () => {
   const TESTNETS = readFileSync(new URL("../../src/v2/testnets.ts", import.meta.url), "utf8");
   const testRecords = () => readRecords(DIR, TESTNET_SET);
 
-  it("the testnet launch's records (core, 2026-12-18) are already in testnets.ts: filling changes nothing", () => {
+  it("the testnet records are already in testnets.ts: filling changes nothing", () => {
     expect(Object.keys(testRecords())).toEqual(["sepolia", "arbitrumSepolia", "baseSepolia"]);
     expect(fillChains(TESTNETS, testRecords(), TESTNET_SET, SOURCE)).toBe(TESTNETS);
   });
@@ -153,7 +153,7 @@ describe("fill-deployments --testnet (v2-plan T2c, test DAO 3)", () => {
     expect(isSigDeployer(testRecords().baseSepolia!.sigDeployer)).toBe(true);
   });
 
-  it("refuses a testnet record whose token isn't in testnets.ts (A-26), and a factory that isn't V2_TESTNET_FACTORY", () => {
+  it("refuses a testnet record whose token isn't in testnets.ts, and a factory that isn't V2_TESTNET_FACTORY", () => {
     const r = testRecords();
     const otherToken = { ...r.baseSepolia!, tokens: [{ symbol: "X", address: "0x" + "12".repeat(20), decimals: 6 }] };
     expect(() => fillChains(TESTNETS, { ...r, baseSepolia: otherToken }, TESTNET_SET, SOURCE)).toThrow(FillRefused);

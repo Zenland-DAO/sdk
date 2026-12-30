@@ -207,8 +207,8 @@ const readEscrow = (escrow: Address, functionName: string) =>
 
 /**
  * An RPC in front of anvil that refuses an eth_getLogs with more than `max` addresses as publicnode does (HTTP 403,
- * "A maximum of 10 addresses is allowed. No limit on a dedicated node", seen 2026-12-19 on Sepolia once the testnet
- * had 11 escrows). Counts the refusals so the test knows the split path ran.
+ * "A maximum of 10 addresses is allowed. No limit on a dedicated node"), which happens once a chain has more
+ * escrows than that. Counts the refusals so the test knows the split path ran.
  */
 async function addressLimitedRpc(max: number): Promise<{ url: string; refused: () => number; close: () => Promise<void> }> {
   let refused = 0;
@@ -363,7 +363,7 @@ describe("v2 replay = the contracts", () => {
     const deals = agentDeals([state], s.accounts.agent.address, () => 6);
     const open = deals.filter((d) => !TERMINAL.includes(d.state)).map((d) => d.escrow).sort();
     expect(open).toEqual([escrows.open, escrows.active].map((a) => a.toLowerCase()).sort());
-    // Only the active offer (250) is committed; the open order lists among open deals but has no seller bound (A-11).
+    // Only the active offer (250) is committed; the open order lists among open deals but has no seller bound.
     const cover = agentCoverage({
       agent: { eligible: true, mavWad: parseUnits("400", 18) },
       deal: { chainId: s.chainId, amount: parseUnits("200", 6), decimals: 6 },

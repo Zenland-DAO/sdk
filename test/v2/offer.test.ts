@@ -147,7 +147,7 @@ describe("hashes, salts and addresses = the factory's", () => {
     ]);
   });
 
-  it("a different chain id or factory gives a different hash (R7)", () => {
+  it("a different chain id or factory gives a different hash", () => {
     const offer = makeOffer();
     const h = hashOffer(offer, ctx);
     expect(hashOffer(offer, { ...ctx, chainId: 8453 })).not.toBe(h);
@@ -238,7 +238,7 @@ describe("signatures: EOA, ERC-1271, ERC-6492", () => {
       signature: inner,
     });
     expect(await verifyOfferSignature(s.publicClient, offer, sig, ctx)).toBe(true);
-    // The SDK counts it as authorised; the factory's view can't deploy, so its quote says no (spec §3.5).
+    // The SDK counts it as authorised; the factory's view can't deploy, so its quote says no.
     expect((await checkOfferAuthorisation(s.publicClient, offer, sig, ctx)).authorised).toBe(true);
     expect((await read("quoteOffer", [offer, sig])).authorised).toBe(false);
     const forged = serializeErc6492Signature({
@@ -252,7 +252,7 @@ describe("signatures: EOA, ERC-1271, ERC-6492", () => {
   });
 });
 
-describe("signatures: the factory's D17 rules (7702 key first, length cap, 6492 = ERC-1271 only)", () => {
+describe("signatures: the factory's rules (7702 key first, length cap, 6492 = ERC-1271 only)", () => {
   it("EIP-7702 seller: the account's key signs, though its delegate's ERC-1271 refuses it", async () => {
     // A real delegation: seller2's EOA points at a MockSmartWallet whose ERC-1271 checks an owner slot that is empty
     // in the EOA's storage, so it answers "no" to everything (as a wrapping or 1271-less delegate does).
@@ -266,7 +266,7 @@ describe("signatures: the factory's D17 rules (7702 key first, length cap, 6492 
 
     const offer = makeOffer({ seller: seller.address });
     const sig = await signOffer(offer, "seller2");
-    // viem's verifyHash already said yes here (its ecrecover fallback) while the factory before D17 said no; now the
+    // viem's verifyHash already said yes here (its ecrecover fallback) while an older factory said no; now the
     // factory checks the key first too, and the SDK does so itself instead of relying on viem's fallback.
     expect(await verifyOfferSignature(s.publicClient, offer, sig, ctx)).toBe(true);
     expect((await read("quoteOffer", [offer, sig])).authorised).toBe(true);
@@ -287,7 +287,8 @@ describe("signatures: the factory's D17 rules (7702 key first, length cap, 6492 
     })) as Address;
     const offer = makeOffer({ seller: wallet });
     const inner = await owner.sign({ hash: hashOffer(offer, ctx) });
-    // A deployed wallet's signature stuffed into a 6492 envelope: still valid, only longer (the front-run in D17).
+    // A deployed wallet's signature stuffed into a 6492 envelope: still valid, only longer (how a stranger could
+    // republish a listing to make paying dearer).
     const envelope = (junk: number) =>
       serializeErc6492Signature({ address: s.usdc, data: `0x${"00".repeat(junk)}`, signature: inner });
     const atCap = envelope(MAX_SIGNATURE_BYTES - size(envelope(0)));
@@ -314,7 +315,7 @@ describe("signatures: the factory's D17 rules (7702 key first, length cap, 6492 
   });
 });
 
-describe("on-chain approval and revocation (spec §3.2, §3.3)", () => {
+describe("on-chain approval and revocation", () => {
   it("approveOffer authorises an empty signature; revokeOffer kills even a valid signature", async () => {
     const approved = makeOffer();
     const approvedHash = hashOffer(approved, ctx);
@@ -336,7 +337,7 @@ describe("on-chain approval and revocation (spec §3.2, §3.3)", () => {
   });
 });
 
-describe("firstAuthorisedSignature: Pay picks among a listing's published signatures (audit AU9-N5)", () => {
+describe("firstAuthorisedSignature: Pay picks among a listing's published signatures", () => {
   it("skips a candidate that no longer verifies and returns the first that does; null when none does", async () => {
     const offer = makeOffer();
     const good = await signOffer(offer);

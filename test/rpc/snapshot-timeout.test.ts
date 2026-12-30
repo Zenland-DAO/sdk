@@ -1,7 +1,7 @@
 /**
- * A snapshot download that stalls must not stall the reads (v2-plan S1: zen.land's agent picker showed "Loading
- * agents…" for good on a phone). After `snapshotTimeoutMs` the sync gives up on the snapshot and scans from the
- * deployment block itself. A local HTTP server plays both the stalled snapshot route and an empty chain's RPC.
+ * A snapshot download that stalls must not stall the reads (on a bad connection an app would show "Loading…"
+ * for good). After `snapshotTimeoutMs` the sync gives up on the snapshot and scans from the deployment block itself. A
+ * local HTTP server plays both the stalled snapshot route and an empty chain's RPC.
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";

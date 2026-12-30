@@ -1,8 +1,7 @@
 /**
- * Reads of a chain's PartnerPayouts (core/docs/partners-spec.md §6, §9): the latest root and the URL of its tree
- * (from `RootSet`, so zen.land needs no backend), what an account has claimed, and the numbers the partner page
- * shows per token: owed = latest cumulative − claimed; claimable = owed when the contract holds enough (a claim
- * takes everything owed or reverts, spec §6.1 rule 2).
+ * Reads of a chain's PartnerPayouts: the latest root and the URL of its tree (from `RootSet`, so zen.land needs no
+ * backend), what an account has claimed, and the numbers the partner page shows per token: owed = latest cumulative −
+ * claimed; claimable = owed when the contract holds enough (a claim takes everything owed or reverts).
  */
 
 import { erc20Abi, type Address, type Client, type Hex } from "viem";

@@ -1,5 +1,5 @@
 /**
- * The decoder's rules (core/docs/partners-spec.md §3.2) on hand-built transactions: every way a deal's paying call can
+ * The decoder's rules (src/partners/decode.ts) on hand-built transactions: every way a deal's paying call can
  * reach the factory, and every way a code must not be read. Real NYKNYC transactions: decode4337.test.ts.
  */
 import { describe, expect, it } from "vitest";
@@ -89,7 +89,7 @@ const decode = (tx: { from: Address; to: Address | null; input: Hex }, deal: Par
   partnerCodeOfDeal({ tx, logs, deal, factory: FACTORY, registry });
 
 describe("selectors", () => {
-  it("are the frozen v2 factory's (core/docs/v2-spec/selectors.json)", () => {
+  it("are the frozen v2 factory's (docs/v2-spec/selectors.json in Zenland-DAO/core)", () => {
     expect(PARTNER_PAYING_SELECTORS).toEqual({
       acceptOffer: "0x679f160c",
       acceptOfferWithPermit: "0x481b9531",

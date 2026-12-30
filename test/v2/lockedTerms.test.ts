@@ -1,6 +1,6 @@
 /**
- * Locked terms (src/v2/lockedTerms.ts, v2-plan S3b): the frozen format, what refuses to open, and the size rules.
- * The vectors were cross-checked once with an independent AES-GCM + zlib implementation (Python `cryptography`).
+ * Locked terms (src/v2/lockedTerms.ts): the frozen format, what refuses to open, and the size rules. The vectors were
+ * cross-checked once with an independent AES-GCM + zlib implementation (Python `cryptography`).
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
@@ -155,7 +155,7 @@ const orderVectors = (
 ).vectors;
 const orderPlace = (v: OrderVector) => ({ chainId: v.chainId, factory: v.factory, escrow: v.escrow });
 
-describe("a private order's locked terms (v2-plan S3c, core spec D24)", () => {
+describe("a private order's locked terms", () => {
   for (const v of orderVectors) {
     it(`${v.name}: frozen text, opens to the normalized terms`, async () => {
       expect(await lockTermsWithIv({ ...orderPlace(v), terms: v.terms, key: v.key, iv: ivOf(v.iv) })).toBe(v.text);

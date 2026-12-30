@@ -1,14 +1,12 @@
 /**
- * Market listings carry their terms text on-chain (core spec D21, owner's W25), on anvil with core's real v2
- * contracts and the SDK's real sync:
+ * Market listings carry their terms text on-chain, on anvil with core's real v2 contracts and the SDK's real sync:
  * - publishOffer's text arrives as OfferTermsText; anyone may republish a signed offer with any text, so the store
- *   keeps only the first text that rebuilds termsHash (spec §7, audit A-27) and `offerListingText` re-checks it;
- *   the escrow v2 implementation it checks with comes from ImplementationRegistered or, when the sync starts later,
- *   from one `escrowImplementations(2)` read;
+ *   keeps only the first text that rebuilds termsHash and `offerListingText` re-checks it; the escrow v2 implementation
+ *   it checks with comes from ImplementationRegistered or, when the sync starts later, from one
+ *   `escrowImplementations(2)` read;
  * - every open-market order emits OrderTermsText (empty text too) with the salt and fee bps its terms document needs;
  *   `orderListingText` rebuilds the document from the escrow row and accepts only a matching text;
- * - a private order emits a text only when it has one (spec D24: normally locked); the texts survive a snapshot
- *   round trip.
+ * - a private order emits a text only when it has one (normally locked); the texts survive a snapshot round trip.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { maxUint256, parseUnits, zeroAddress, type Address, type Hex } from "viem";
@@ -46,7 +44,7 @@ afterAll(async () => {
   await anvil?.stop();
 });
 
-/** An open-market offer whose termsHash commits to `text` (D16). */
+/** An open-market offer whose termsHash commits to `text`. */
 function makeOffer(text: string, over: Partial<Offer> = {}): Offer {
   const base: Offer = {
     seller: s.accounts.seller.address,
@@ -70,7 +68,7 @@ function makeOffer(text: string, over: Partial<Offer> = {}): Offer {
   return { ...base, termsHash: termsHash({ kind: "offer", ...ctx, escrow, terms: text, offer: fields }) };
 }
 
-/** An open-market order whose termsHash commits to `text` (D16), with an agent so both fee bps are in play. */
+/** An open-market order whose termsHash commits to `text`, with an agent so both fee bps are in play. */
 function makeOrder(text: string, over: Partial<OrderParams> = {}): OrderParams {
   const base: OrderParams = {
     salt: randomSalt(),
@@ -212,7 +210,7 @@ describe("orders: OrderTermsText", () => {
     expect(orderListingText({ ...ctx, order: assigned! })).toBe(TEXT);
   });
 
-  it("a private order emits no text when it has none, and its own text when it has one (spec D24)", async () => {
+  it("a private order emits no text when it has none, and its own text when it has one", async () => {
     const order = makeOrder("", { openMarket: false });
     const escrow = await create(order, "");
     expect((await client().v2!.escrow(escrow, s.chainId))?.orderTerms).toBe(null);

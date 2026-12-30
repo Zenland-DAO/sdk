@@ -1,8 +1,8 @@
 /**
- * A provider that rate-limits must not make the sync fail (partners P10, 2026-12-28: publicnode answered HTTP 429
- * "Rate limit exceeded" during new.zen.land's first Base Sepolia sync; the SDK took it for "range too large", halved
- * the range, doubled the requests, and the snapshot route answered 502). A rate-limited eth_getLogs waits and is sent
- * again with the same range, and at most a few eth_getLogs are in flight at once. A local HTTP server plays the RPC.
+ * A provider that rate-limits must not make the sync fail. publicnode answers HTTP 429 "Rate limit exceeded";
+ * the SDK once took that for "range too large" and halved the range, which doubled the requests until the first sync of
+ * a chain failed. A rate-limited eth_getLogs waits and is sent again with the same range, and at most a few eth_getLogs
+ * are in flight at once. A local HTTP server plays the RPC.
  */
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";

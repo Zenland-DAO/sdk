@@ -1,5 +1,5 @@
 {
-  "note": "Frozen format of a private order's locked terms (src/v2/lockedTerms.ts, v2-plan S3c, core spec D24): the offer format with AAD tag \"zenland.order.1\" and the escrow address. Never edit: a changed vector means old on-chain texts no longer open. Cross-checked with Python's cryptography AES-GCM + zlib (2026-12-28).",
+  "note": "Frozen format of a private order's locked terms (src/v2/lockedTerms.ts): the offer format with AAD tag \"zenland.order.1\" and the escrow address. Never edit: a changed vector means old on-chain texts no longer open. Cross-checked with Python's cryptography AES-GCM + zlib.",
   "vectors": [
     {
       "name": "order, short English, Ethereum",

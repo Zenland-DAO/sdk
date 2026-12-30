@@ -1,5 +1,5 @@
 {
-  "source": "partners/p4/capture-4337.ts: anvil fork of Base Sepolia, NYKNYC wallet-core (Kernel 3.3, EntryPoint v0.7)",
+  "source": "recorded on an anvil fork of Base Sepolia, NYKNYC wallet-core (Kernel 3.3, EntryPoint v0.7)",
   "chainId": 84532,
   "factory": "0x582353Da1C83857618D582aa499aB0c8032C87Fb",
   "registry": {

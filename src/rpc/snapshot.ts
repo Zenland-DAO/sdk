@@ -12,7 +12,7 @@ export interface ChainSnapshot {
   chainId: number;
   /** Deployment the state was built from (lowercase factory + start block) */
   escrowFactory: string;
-  /** Lowercase v1 factory whose deals the state also holds (Ethereum under Z19); absent = none */
+  /** Lowercase v1 factory whose deals the state also holds (Ethereum); absent = none */
   escrowFactoryV1?: string;
   startBlock: bigint;
   /** Lowercase AgentRegistryV2 whose events the state holds (null = none) */

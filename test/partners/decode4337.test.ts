@@ -1,7 +1,7 @@
 /**
- * The decoder on real NYKNYC wallet transactions (Kernel 3.3 through EntryPoint v0.7, made by NYKNYC's own
- * wallet-core on an anvil fork of Base Sepolia with Zenland's testnet factory: partners/p4/capture-4337.ts in the
- * workspace). Spec core/docs/partners-spec.md §3.2 (b).
+ * The decoder's rule 3 (b), user operations (src/partners/decode.ts), on real NYKNYC wallet transactions: Kernel 3.3
+ * through EntryPoint v0.7, made by NYKNYC's own wallet code on an anvil fork of Base Sepolia with Zenland's testnet
+ * factory and recorded in test/fixtures/partners-4337.json.
  */
 import { describe, expect, it } from "vitest";
 import { toEventSelector, type Address, type Hex } from "viem";

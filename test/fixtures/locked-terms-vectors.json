@@ -1,5 +1,5 @@
 {
-  "note": "Frozen format of locked terms (src/v2/lockedTerms.ts, v2-plan S3b). Never edit: a changed vector means old on-chain texts no longer open.",
+  "note": "Frozen format of locked terms (src/v2/lockedTerms.ts). Never edit: a changed vector means old on-chain texts no longer open.",
   "vectors": [
     {
       "name": "short English, Ethereum",

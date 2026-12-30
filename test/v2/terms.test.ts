@@ -1,5 +1,5 @@
 /**
- * Terms document and termsHash (src/v2/terms.ts, core spec D16). The vectors file is a copy of pdf-service's
+ * Terms document and termsHash (src/v2/terms.ts). The vectors file is a copy of pdf-service's
  * test/vectors.json: both repos must turn the same agreement into the same bytes, or a buyer's browser would reject
  * every offer whose PDF came from pdf-service.
  */
@@ -13,8 +13,8 @@ import { offerTermsMatch, termsDocument, termsHash, type TermsAgreement } from "
 type Req = (typeof vectors)[number]["request"];
 
 /**
- * The factory the shared vectors are hashed with: pdf-service's SAMPLE_FACTORY, made up, never a real one (v2-plan F5),
- * so the vectors stay the same when the launch fills in V2_FACTORY. Any address works for these tests.
+ * The factory the shared vectors are hashed with: pdf-service's SAMPLE_FACTORY, made up, never a real one, so the
+ * vectors don't depend on V2_FACTORY. Any address works for these tests.
  */
 const V2_FACTORY = getAddress(vectors[0].factory);
 

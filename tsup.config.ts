@@ -3,10 +3,11 @@ import { defineConfig } from "tsup";
 import type { Plugin } from "esbuild";
 
 /**
- * The React bundle imports the core from the package's own core bundle instead of copying it (interface v2-plan H2b:
- * the copy put ≈ 280 KB of duplicate code into every zen.land page's first load, and two copies of the client).
- * Every import from `src/react.ts` or `src/react/**` that leaves `src/react/` becomes `./index.js` (ESM) or `./index.cjs` (CJS), so what
- * React code takes from the core at run time must be exported by `src/index.ts` (test/reactBundle.test.ts builds both and checks).
+ * The React bundle imports the core from the package's own core bundle instead of copying it (a copy would add ≈ 280 KB
+ * of duplicate code to the first load of every page that uses both, and a second client class). Every import from
+ * `src/react.ts` or `src/react/**` that leaves `src/react/` becomes `./index.js` (ESM) or `./index.cjs` (CJS), so what
+ * React code takes from the core at run time must be exported by `src/index.ts` (test/reactBundle.test.ts builds both
+ * and checks).
  */
 function coreFromIndex(): Plugin {
   const reactDir = path.resolve("src/react");
@@ -25,13 +26,13 @@ function coreFromIndex(): Plugin {
 }
 
 /**
- * The ESM core is split so a bundler leaves out what a page doesn't use (interface v2-plan H2b: one `index.js` was
- * evaluated whole on every zen.land page). Every core source file is an entry, so esbuild's `splitting` puts each
+ * The ESM core is split so a bundler leaves out what a page doesn't use (a single `index.js` was evaluated whole on
+ * every page that imported anything from it). Every core source file is an entry, so esbuild's `splitting` puts each
  * module's code in its own chunk and `index.js` only re-exports; with `"sideEffects": false` in package.json webpack
  * skips the chunks a page never reaches. Only `index.js` is public (package.json `exports`); the other entry files
- * exist only to make the chunks. Rule that keeps this safe: no core module may run code with effects at import
- * (no globals, no registration); `zenland` (the default client) is a plain value and is dropped when unused.
- * CJS stays one bundle (`index.cjs`). No `clean` here (the configs run in parallel): `npm run build` empties dist first.
+ * exist only to make the chunks. Rule that keeps this safe: no core module may run code with effects at import (no
+ * globals, no registration); `zenland` (the default client) is a plain value and is dropped when unused. CJS stays one
+ * bundle (`index.cjs`). No `clean` here (the configs run in parallel): `npm run build` empties dist first.
  */
 const coreEntries = ["src/**/*.ts", "!src/react.ts", "!src/react/**"];
 

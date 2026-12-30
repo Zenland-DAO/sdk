@@ -39,8 +39,8 @@ export type AgentEligibilityResult =
     };
 
 /**
- * MAV multiplier - how much MAV you get per dollar staked.
- * $1 stake * 20 = $20 MAV
+ * MAV = the maximum value of deals an agent's stake can cover. The multiplier says how much of it one staked dollar
+ * gives. $1 stake * 20 = $20 MAV
  */
 const MAV_MULTIPLIER = 20n;
 

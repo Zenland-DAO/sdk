@@ -1,4 +1,4 @@
-/** The MAV rule (src/v2/mav.ts): stake covers this deal + the agent's other committed v2 deals on all chains. */
+/** The MAV rule (src/v2/mav.ts; MAV = the maximum value of deals an agent's stake can cover): the stake covers this deal + the agent's other committed v2 deals on all chains. */
 import { describe, expect, it } from "vitest";
 import { agentCoverage, isCommitted, isOpen, toWad, type AgentOpenDeal } from "../../src/v2/mav";
 
@@ -73,7 +73,7 @@ describe("agentCoverage", () => {
     const openDeals = [deal(42161, "0xAbC", 800, "AGENT_INVITED")];
     const self = agentCoverage({ agent: agent(1000), deal: { chainId: 42161, escrow: "0xabc", amount: usd(800), decimals: 6 }, openDeals });
     expect(self).toMatchObject({ covers: true, committedWad: 0n });
-    // Same address on another chain is another deal (spec §2: one address can exist on several chains).
+    // Same address on another chain is another deal (one address can exist on several chains).
     const other = agentCoverage({ agent: agent(1000), deal: { chainId: 8453, escrow: "0xabc", amount: usd(800), decimals: 6 }, openDeals });
     expect(other).toMatchObject({ covers: false, committedWad: wad(800) });
   });

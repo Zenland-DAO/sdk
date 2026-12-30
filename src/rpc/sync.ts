@@ -45,9 +45,9 @@ const MULTICALL3_ADDRESS = "0xcA11bde05977b3631167028862bE2a173976CA11";
 const CREATION_EVENTS = new Set(["EscrowCreated", "EscrowCreatedV2"]);
 
 /**
- * Factory logs are decoded with the v2 factory's ABI plus the v1 factory events it no longer declares. Since D23
- * (fresh-only factory) the v2 ABI has no `EscrowCreated` / `DefaultVersionSet`, but a proxy that ran v1 code first
- * (the testnet v1 copies) still has those logs, and their escrows must stay readable. Same signatures, so no clash.
+ * Factory logs are decoded with the v2 factory's ABI plus the v1 factory events it doesn't declare. The v2 factory
+ * can't make v1 escrows, so its ABI has no `EscrowCreated` / `DefaultVersionSet`, but a proxy that ran v1 code first
+ * (as on Sepolia) still has those logs, and their escrows must stay readable. Same signatures, so no clash.
  */
 const v2EventNames = new Set<string>(escrowFactoryV2Abi.filter((x) => x.type === "event").map((x) => x.name));
 const factoryLogsAbi = [
@@ -56,9 +56,9 @@ const factoryLogsAbi = [
 ] as Abi;
 
 /**
- * A v1 factory read next to the v2 one (`deployment.escrowFactoryV1`, Ethereum under Z19) contributes its v1 deals
- * only: decoded with the v1 events, and never its ImplementationRegistered, so a version registered there can't
- * become the escrow v2 implementation that listing texts are checked against (store `escrowV2Implementation`).
+ * A v1 factory read next to the v2 one (`deployment.escrowFactoryV1`, Ethereum) contributes its v1 deals only: decoded
+ * with the v1 events, and never its ImplementationRegistered, so a version registered there can't become the escrow v2
+ * implementation that listing texts are checked against (store `escrowV2Implementation`).
  */
 const V1_FACTORY_IGNORED_EVENTS = new Set(["ImplementationRegistered"]);
 
@@ -81,8 +81,8 @@ function timeoutSignal(ms: number): AbortSignal {
 /**
  * Provider errors that mean "too many requests, slow down" (publicnode: HTTP 429, "Rate limit exceeded"). Checked
  * before RANGE_ERROR_PATTERN, which also matches "limit" and "exceed": halving the range on a rate limit doubles the
- * requests, which brought more 429s until a cold Base Sepolia sync failed (partners P10, 2026-12-28). Such a request
- * waits and is sent again with the same range instead.
+ * requests, which brought more 429s until a first sync failed. Such a request waits and is sent again with the same
+ * range instead.
  */
 const RATE_LIMIT_PATTERN = /rate.?limit|too many requests/i;
 
@@ -157,7 +157,7 @@ export interface ChainSyncConfig {
   /**
    * Give up on `snapshotUrl` after this long (default 10 s) and scan from the deployment block instead. Without a
    * limit a stalled download (a phone on a bad connection) kept every read waiting for good: the restore runs once
-   * per page, so even a retry waited on the same request (v2-plan S1).
+   * per page, so even a retry waited on the same request.
    */
   snapshotTimeoutMs?: number;
   /**
@@ -447,7 +447,7 @@ export function createChainSync(config: ChainSyncConfig): ChainSync {
       await Promise.all(chunk(addresses, addressCap).map((c) => getLogs(c, fromBlock, latest)))
     ).flat();
 
-    // Escrow and registry v2 ABIs are supersets of v1's events (same signatures); the factory's is not (D23): factoryLogsAbi.
+    // Escrow and registry v2 ABIs are supersets of v1's events (same signatures); the factory's is not: factoryLogsAbi.
     const factoryEvents = [
       ...decode(
         logs.filter((log) => log.address.toLowerCase() === factoryAddress),
